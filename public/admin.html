@@ -556,20 +556,32 @@
                 <span>Permitir opción de "Pago en Efectivo al Recibir / En Mostrador"</span>
               </label>
 
-              <hr style="border-color:rgba(255,255,255,0.1);margin:0.5rem 0;" />
-              <h4>🔐 Actualizar Credenciales de Administrador (Opcional)</h4>
+              <button type="submit" class="btn btn-primary btn-lg">💾 Guardar Personalización</button>
+            </form>
+
+            <hr style="border-color:rgba(255,255,255,0.1);margin:1.5rem 0;" />
+            <form id="passwordForm" class="admin-form" autocomplete="off">
+              <h4>🔐 Cambiar Usuario y Contraseña del Administrador</h4>
+              <div class="field">
+                <label for="pwCurrent">Contraseña actual *</label>
+                <input type="password" id="pwCurrent" required autocomplete="current-password" />
+              </div>
+              <div class="field">
+                <label for="setNewUser">Nuevo usuario (opcional)</label>
+                <input type="text" id="setNewUser" placeholder="Dejar vacío para conservar el actual" autocomplete="username" />
+              </div>
               <div class="row-2">
                 <div class="field">
-                  <label for="setNewUser">Nuevo Usuario Admin</label>
-                  <input type="text" id="setNewUser" placeholder="Dejar igual: admin" />
+                  <label for="setNewPass">Nueva contraseña * (mínimo 8)</label>
+                  <input type="password" id="setNewPass" required minlength="8" autocomplete="new-password" />
                 </div>
                 <div class="field">
-                  <label for="setNewPass">Nueva Contraseña</label>
-                  <input type="password" id="setNewPass" placeholder="Dejar vacío para no cambiar" />
+                  <label for="pwConfirm">Confirmar nueva contraseña *</label>
+                  <input type="password" id="pwConfirm" required minlength="8" autocomplete="new-password" />
                 </div>
               </div>
-
-              <button type="submit" class="btn btn-primary btn-lg">💾 Guardar Personalización</button>
+              <p id="pwMsg" class="hidden" style="margin:0.25rem 0;"></p>
+              <button type="submit" class="btn btn-primary">🔑 Cambiar contraseña</button>
             </form>
           </div>
         </section>

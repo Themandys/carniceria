@@ -970,15 +970,33 @@ document.addEventListener('DOMContentLoaded', () => {
       enableCashOnDelivery: document.getElementById('setEnableCash').checked
     };
 
-    const newU = document.getElementById('setNewUser').value.trim();
-    const newP = document.getElementById('setNewPass').value;
-    if (newU) payload.newUsername = newU;
-    if (newP) payload.newPassword = newP;
-
     await window.StoreService.updateSettings(payload);
-    document.getElementById('setNewPass').value = '';
     toast('✨ Personalización guardada y reflejada en el Lobby');
     await refreshAdminData();
+  });
+
+  document.getElementById('passwordForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('pwMsg');
+    const show = (text, ok) => {
+      msg.textContent = text;
+      msg.style.color = ok ? '#4ade80' : '#f87171';
+      msg.classList.remove('hidden');
+    };
+    const current = document.getElementById('pwCurrent').value;
+    const newU = document.getElementById('setNewUser').value.trim();
+    const newP = document.getElementById('setNewPass').value;
+    const confirmP = document.getElementById('pwConfirm').value;
+    if (newP.length < 8) return show('La nueva contraseña debe tener al menos 8 caracteres.', false);
+    if (newP !== confirmP) return show('La confirmación no coincide con la nueva contraseña.', false);
+    try {
+      const res = await window.StoreService.changePassword(current, newU, newP);
+      e.target.reset();
+      show(`Contraseña actualizada. Usuario: ${res.username}`, true);
+      toast('🔑 Contraseña actualizada');
+    } catch (err) {
+      show(err.message || 'No se pudo cambiar la contraseña.', false);
+    }
   });
 
   checkSession();

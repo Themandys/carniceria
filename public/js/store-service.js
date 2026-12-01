@@ -683,6 +683,27 @@ const StoreService = {
     },
 
     // Admin Mutations
+    async changePassword(currentPassword, newUsername, newPassword) {
+      try {
+        const res = await apiFetch('api/admin/password', {
+          method: 'POST',
+          body: JSON.stringify({ currentPassword, newUsername, newPassword })
+        });
+        if (res.token) this.setToken(res.token);
+        return res;
+      } catch (err) {
+        if (!isOffline(err)) throw err;
+        const db = getLocalDB();
+        const auth = db.settings.adminAuth || {};
+        if (currentPassword !== (auth.passwordHash || 'carmelita2026')) {
+          throw new Error('La contraseña actual no es correcta.');
+        }
+        db.settings.adminAuth = { username: newUsername || auth.username || 'admin', passwordHash: newPassword };
+        saveLocalDB(db);
+        return { ok: true, username: db.settings.adminAuth.username };
+      }
+    },
+
     async updateSettings(payload) {
       try {
         return await apiFetch('api/admin/settings', { method: 'PUT', body: JSON.stringify(payload) });
@@ -690,12 +711,6 @@ const StoreService = {
         if (!isOffline(err)) throw err;
         const db = getLocalDB();
         db.settings = { ...db.settings, ...payload, mercadoPago: { ...db.settings.mercadoPago, ...(payload.mercadoPago || {}) } };
-        if (payload.newUsername || payload.newPassword) {
-          db.settings.adminAuth = {
-            username: payload.newUsername || db.settings.adminAuth.username,
-            passwordHash: payload.newPassword || db.settings.adminAuth.passwordHash
-          };
-        }
         saveLocalDB(db);
         return { ok: true, settings: db.settings };
       }

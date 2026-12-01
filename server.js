@@ -3,10 +3,30 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const os = require('os');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DB_PATH = path.join(__dirname, 'data', 'db.json');
+const SEED_DB_PATH = path.join(__dirname, 'data', 'db.json');
+
+// La base de datos de trabajo vive FUERA de la carpeta del código (por defecto ~/carniceria-data),
+// así ventas, pedidos, productos y la contraseña cambiada no se pierden cuando el hosting
+// vuelve a desplegar el repositorio. data/db.json solo sirve como datos iniciales.
+function resolveDbPath() {
+  const dir = process.env.DATA_DIR || path.join(os.homedir(), 'carniceria-data');
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    const target = path.join(dir, 'db.json');
+    if (!fs.existsSync(target)) fs.copyFileSync(SEED_DB_PATH, target);
+    fs.accessSync(target, fs.constants.W_OK);
+    return target;
+  } catch (err) {
+    console.warn('No se pudo usar DATA_DIR, se usa data/db.json:', err.message);
+    return SEED_DB_PATH;
+  }
+}
+const DB_PATH = resolveDbPath();
+console.log('Base de datos:', DB_PATH);
 
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
@@ -71,6 +91,16 @@ function verifyToken(db, token) {
   } catch (e) {
     return false;
   }
+}
+
+// Credenciales vigentes: si el administrador ya cambió su contraseña desde el panel, esa manda.
+// Si no, se usan ADMIN_USER / ADMIN_PASSWORD del hosting (si existen) o la contraseña inicial.
+function currentCredentials(db) {
+  const auth = db.settings?.adminAuth || {};
+  if (!auth.changedInPanel && process.env.ADMIN_PASSWORD) {
+    return { username: process.env.ADMIN_USER || auth.username || 'admin', password: process.env.ADMIN_PASSWORD, fromEnv: true };
+  }
+  return { username: auth.username || 'admin', password: auth.passwordHash || 'carmelita2026', fromEnv: false };
 }
 
 // Quita datos sensibles antes de enviarlos al navegador del administrador
@@ -264,12 +294,12 @@ app.post('/api/auth/login', (req, res) => {
   const { username, password } = req.body || {};
   // En producción, ADMIN_USER / ADMIN_PASSWORD (variables de entorno del hosting) tienen prioridad:
   // así la contraseña real nunca está en el repositorio y sobrevive a cada redespliegue.
-  const envPass = process.env.ADMIN_PASSWORD;
-  const validUser = process.env.ADMIN_USER || db.settings?.adminAuth?.username || 'admin';
-  const storedPass = envPass || db.settings?.adminAuth?.passwordHash || 'carmelita2026';
+  const creds = currentCredentials(db);
+  const validUser = creds.username;
+  const storedPass = creds.password;
 
   if (username === validUser && verifyPassword(password || '', storedPass)) {
-    if (!envPass && !String(storedPass).startsWith('scrypt$')) {
+    if (!creds.fromEnv && !String(storedPass).startsWith('scrypt$')) {
       db.settings.adminAuth = { username: validUser, passwordHash: hashPassword(password) };
       saveDB(db);
     }
@@ -326,15 +356,27 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
     }
   };
 
-  if (incoming.newUsername || incoming.newPassword) {
-    db.settings.adminAuth = {
-      username: incoming.newUsername || db.settings.adminAuth.username,
-      passwordHash: incoming.newPassword ? hashPassword(incoming.newPassword) : db.settings.adminAuth.passwordHash
-    };
-  }
-
   saveDB(db);
   res.json({ ok: true, settings: adminSafeDB(db).settings });
+});
+
+// Cambiar usuario / contraseña del administrador (pide la contraseña actual)
+app.post('/api/admin/password', requireAdmin, (req, res) => {
+  const db = loadDB();
+  const { currentPassword, newUsername, newPassword } = req.body || {};
+  const creds = currentCredentials(db);
+  if (!verifyPassword(currentPassword || '', creds.password)) {
+    return res.status(400).json({ error: 'La contraseña actual no es correcta.' });
+  }
+  if (!newPassword || String(newPassword).length < 8) {
+    return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 8 caracteres.' });
+  }
+  const username = String(newUsername || '').trim() || creds.username;
+  db.settings.adminAuth = { username, passwordHash: hashPassword(newPassword), changedInPanel: true };
+  // Nuevo secreto de sesión: cierra todas las sesiones abiertas con la contraseña anterior
+  db.settings.sessionSecret = crypto.randomBytes(32).toString('hex');
+  saveDB(db);
+  res.json({ ok: true, username, token: signToken(db, username) });
 });
 
 // Products CRUD

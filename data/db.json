@@ -1,0 +1,664 @@
+{
+  "settings": {
+    "shopName": "Carnicería Carmelita",
+    "slogan": "Tradición, frescura y cortes selectos todos los días",
+    "heroBadge": "Calidad Artesanal Garantizada · Cortes Frescos del Día",
+    "heroTitle": "La excelencia en cortes frescos directo a tu mesa",
+    "heroSubtitle": "Selecciona tus piezas por gramos, kilos o unidad. Apartamos tu pedido en sucursal o lo llevamos hasta la puerta de tu hogar con frescura garantizada.",
+    "whatsapp": "529512047116",
+    "whatsappDisplay": "+52 951 204 7116",
+    "schedule": "Lunes a Domingo de 6:30 AM a 6:00 PM",
+    "deliveryFee": 35,
+    "freeDeliveryMin": 450,
+    "enableHomeDelivery": true,
+    "enablePickup": true,
+    "enableCashOnDelivery": true,
+    "accentColor": "#d9383a",
+    "mercadoPago": {
+      "enabled": true,
+      "sandboxMode": true,
+      "publicKey": "",
+      "accessToken": "",
+      "statementDescriptor": "CARNICERIA CARMELITA"
+    },
+    "adminAuth": {
+      "username": "admin",
+      "passwordHash": "carmelita2026"
+    }
+  },
+  "bankAccounts": [
+    {
+      "id": "bank-1",
+      "bankName": "BBVA México",
+      "holderName": "Carnicería Carmelita (Titular Familiar)",
+      "clabe": "012610001984562318",
+      "cardNumber": "4152 3138 7721 9045",
+      "accountNumber": "0198456231",
+      "instructions": "Envía foto o captura de tu comprobante al WhatsApp +52 951 204 7116 indicando tu número de folio para liberar tu pedido al instante.",
+      "active": true,
+      "isPrimary": true
+    },
+    {
+      "id": "bank-2",
+      "bankName": "Banco Azteca / Depósito OXXO",
+      "holderName": "Carnicería Carmelita",
+      "clabe": "127610013498765432",
+      "cardNumber": "4766 8401 2290 1184",
+      "accountNumber": "1349876543",
+      "instructions": "Puedes depositar en ventanilla o tienda OXXO con el número de tarjeta. Conserva tu ticket.",
+      "active": true,
+      "isPrimary": false
+    }
+  ],
+  "branches": [
+    {
+      "id": "branch-matriz",
+      "name": "Carnicería Carmelita — Matriz",
+      "type": "matriz",
+      "address": "Centro / Mercado Tradicional, Oaxaca de Juárez, Oax.",
+      "phone": "+52 951 204 7116",
+      "schedule": "Lun - Dom: 6:30 AM - 6:00 PM",
+      "lat": 17.0581,
+      "lng": -96.7266,
+      "deliveryRadiusKm": 8,
+      "active": true,
+      "notes": "Matriz principal con surtido completo en canal, cortes especiales, adobados y envíos a domicilio."
+    },
+    {
+      "id": "branch-suc1",
+      "name": "Sucursal Reforma / Norte",
+      "type": "sucursal",
+      "address": "Col. Reforma, Oaxaca de Juárez, Oax.",
+      "phone": "+52 951 204 7116",
+      "schedule": "Lun - Sáb: 7:00 AM - 5:30 PM",
+      "lat": 17.0772,
+      "lng": -96.7128,
+      "deliveryRadiusKm": 5,
+      "active": true,
+      "notes": "Punto rápido para recoger apartados, cortes empacados y especialidades del día."
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-lomo",
+      "name": "Lomo de Cerdo Limpio",
+      "category": "Cerdo Fresco",
+      "anatomyZone": "lomo",
+      "pricePerKg": 158,
+      "avgPieceWeightKg": 0.25,
+      "pieceLabel": "medallón (~250g)",
+      "stockKg": 18.5,
+      "minStockKg": 12,
+      "costPerKg": 112,
+      "image": "assets/img/cortes-cerdo.jpg",
+      "badge": "Favorito Familiar",
+      "shortDesc": "Corte magro, suave y jugoso sin hueso. Ideal para hornear, medallones, milanesas o en adobo.",
+      "howToAsk": "Pídelo en caña entera para hornear, en medallones gruesos de 2 cm, en bistec para empanizar o abierto en sábana para rellenar.",
+      "cutOptions": [
+        "En medallones gruesos",
+        "Caña entera para horno",
+        "Bistec delgado / milanesa",
+        "Abierto para rellenar",
+        "En fajitas"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-ajo", "gramsPerKg": 12 },
+        { "spiceId": "sp-pimienta", "gramsPerKg": 5 },
+        { "spiceId": "sp-sal", "gramsPerKg": 15 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-costilla",
+      "name": "Costilla Cargada de Cerdo",
+      "category": "Cerdo Fresco",
+      "anatomyZone": "costillar",
+      "pricePerKg": 148,
+      "avgPieceWeightKg": 0.85,
+      "pieceLabel": "tira mediana (~850g)",
+      "stockKg": 7.5,
+      "minStockKg": 15,
+      "costPerKg": 104,
+      "image": "assets/img/costillas-especias.jpg",
+      "badge": "Alta Demanda",
+      "shortDesc": "Costilla con abundante carne y marmoleo perfecto para salsa verde, chile morita, asador o BBQ.",
+      "howToAsk": "Pídela cortada en trozos cortos de 3 a 4 cm para guisado/salsa, o en tira entera si vas a asarla al carbón o al horno.",
+      "cutOptions": [
+        "En trozos para guisado (4 cm)",
+        "Tira entera para asar / BBQ",
+        "Costilla individual separada"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-guajillo", "gramsPerKg": 22 },
+        { "spiceId": "sp-ajo", "gramsPerKg": 14 },
+        { "spiceId": "sp-comino", "gramsPerKg": 4 },
+        { "spiceId": "sp-sal", "gramsPerKg": 16 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-chuleta",
+      "name": "Chuleta Natural de Lomo",
+      "category": "Cerdo Fresco",
+      "anatomyZone": "lomo",
+      "pricePerKg": 144,
+      "avgPieceWeightKg": 0.18,
+      "pieceLabel": "chuleta (~180g)",
+      "stockKg": 14.0,
+      "minStockKg": 10,
+      "costPerKg": 98,
+      "image": "assets/img/cortes-cerdo.jpg",
+      "badge": "Lista en 10 min",
+      "shortDesc": "Chuletas frescas con hueso que conserva toda la jugosidad al sartén, plancha o parrilla.",
+      "howToAsk": "Pídela de corte delgado para freír rápido o de corte grueso (pork chop de 1 pulgada) para asador.",
+      "cutOptions": [
+        "Corte estándar para sartén",
+        "Corte grueso para parrilla",
+        "Chuleta mariposa"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-pimienta", "gramsPerKg": 6 },
+        { "spiceId": "sp-ajo", "gramsPerKg": 10 },
+        { "spiceId": "sp-sal", "gramsPerKg": 14 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-pierna",
+      "name": "Pierna de Cerdo Selecta",
+      "category": "Cerdo Fresco",
+      "anatomyZone": "pierna",
+      "pricePerKg": 136,
+      "avgPieceWeightKg": 0.16,
+      "pieceLabel": "bistec/milanesa (~160g)",
+      "stockKg": 6.0,
+      "minStockKg": 16,
+      "costPerKg": 94,
+      "image": "assets/img/hero-butcher.jpg",
+      "badge": "Multiusos",
+      "shortDesc": "Rendidora y baja en grasa. Excelente para bistec, milanesa, trocitos para guisado, pozole o pierna al horno.",
+      "howToAsk": "Pídela en bistec aplanado para milanesa, en cubos medianos para guisado, molida o en trozo grande para deshebrar/hornear.",
+      "cutOptions": [
+        "Bistec / Milanesa aplanada",
+        "Trozos para guisado",
+        "Molida de pierna",
+        "Trozo entero para hornear/deshebrar"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-ajo", "gramsPerKg": 10 },
+        { "spiceId": "sp-laurel", "gramsPerKg": 3 },
+        { "spiceId": "sp-sal", "gramsPerKg": 15 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-aguja",
+      "name": "Aguja Norteña / Espaldilla de Cerdo",
+      "category": "Cerdo Fresco",
+      "anatomyZone": "espaldilla",
+      "pricePerKg": 142,
+      "avgPieceWeightKg": 0.22,
+      "pieceLabel": "bistec parrillero (~220g)",
+      "stockKg": 11.5,
+      "minStockKg": 12,
+      "costPerKg": 97,
+      "image": "assets/img/hero-butcher.jpg",
+      "badge": "Rey del Pastor y Asado",
+      "shortDesc": "Veteado ideal que nunca queda seco. La pieza número uno para tacos al pastor, cochinita pibil y carnitas.",
+      "howToAsk": "Pídela en bistec delgado para tacos al pastor/adobada, en trozos grandes para cochinita/carnitas o corte grueso para asar.",
+      "cutOptions": [
+        "Bistec delgado para pastor/tacos",
+        "Trozos grandes para cochinita/carnitas",
+        "Corte grueso para carbón"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-achiote", "gramsPerKg": 28 },
+        { "spiceId": "sp-guajillo", "gramsPerKg": 18 },
+        { "spiceId": "sp-ajo", "gramsPerKg": 12 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-panceta",
+      "name": "Panceta / Pork Belly Fresco",
+      "category": "Cerdo Fresco",
+      "anatomyZone": "panceta",
+      "pricePerKg": 162,
+      "avgPieceWeightKg": 0.5,
+      "pieceLabel": "tira (~500g)",
+      "stockKg": 5.2,
+      "minStockKg": 9,
+      "costPerKg": 115,
+      "image": "assets/img/especialidades-oaxaca.jpg",
+      "badge": "Chicharrón Crujiente",
+      "shortDesc": "Capas perfectas de carne y grasita con piel para chicharrón norteño en freidora de aire, cazo o parrilla.",
+      "howToAsk": "Pídela con piel cuadriculada en tiras de 3 cm para chicharrón carnudo o en rebanadas tipo tocino grueso.",
+      "cutOptions": [
+        "Tiras con piel cuadriculada (chicharrón)",
+        "Bloque entero con piel",
+        "Rebanadas gruesas tipo tocino"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-sal", "gramsPerKg": 22 },
+        { "spiceId": "sp-pimienta", "gramsPerKg": 5 },
+        { "spiceId": "sp-ajo", "gramsPerKg": 8 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-chamorro",
+      "name": "Chamorro y Manitas de Cerdo",
+      "category": "Cerdo Fresco",
+      "anatomyZone": "chamorro",
+      "pricePerKg": 118,
+      "avgPieceWeightKg": 0.95,
+      "pieceLabel": "chamorro entero (~950g)",
+      "stockKg": 9.5,
+      "minStockKg": 8,
+      "costPerKg": 78,
+      "image": "assets/img/costillas-especias.jpg",
+      "badge": "Tradición",
+      "shortDesc": "Chamorros carnosos ideales para adobo al horno, pibil o carnitas melosas con colágeno natural.",
+      "howToAsk": "Pídelo por pieza entera con corte transversal al centro para que penetre el adobo, o manitas partidas a la mitad.",
+      "cutOptions": [
+        "Chamorro entero rayado para adobo",
+        "Chamorro en rodajas tipo ossobuco",
+        "Manitas limpias partidas a la mitad"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-guajillo", "gramsPerKg": 25 },
+        { "spiceId": "sp-laurel", "gramsPerKg": 5 },
+        { "spiceId": "sp-comino", "gramsPerKg": 5 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-cabeza",
+      "name": "Cabeza / Cachete y Maciza Pozolera",
+      "category": "Cerdo Fresco",
+      "anatomyZone": "cabeza",
+      "pricePerKg": 105,
+      "avgPieceWeightKg": 0.5,
+      "pieceLabel": "porción (~500g)",
+      "stockKg": 8.0,
+      "minStockKg": 7,
+      "costPerKg": 68,
+      "image": "assets/img/hero-butcher.jpg",
+      "badge": "Especial Pozole",
+      "shortDesc": "El secreto del auténtico pozole y tacos de cabeza/cachete suaves y llenos de sabor.",
+      "howToAsk": "Pide surtido pozolero limpio (cachete, trompa y oreja) combinado con pierna o espinazo.",
+      "cutOptions": [
+        "Porción pozolera limpia",
+        "Solo cachete limpio",
+        "Picada para taco al vapor"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-laurel", "gramsPerKg": 6 },
+        { "spiceId": "sp-ajo", "gramsPerKg": 16 },
+        { "spiceId": "sp-oregano", "gramsPerKg": 8 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-cecina",
+      "name": "Cecina Enchilada de Cerdo Carmelita",
+      "category": "Especialidades y Adobados",
+      "anatomyZone": "pierna",
+      "pricePerKg": 185,
+      "avgPieceWeightKg": 0.2,
+      "pieceLabel": "tira doble (~200g)",
+      "stockKg": 4.5,
+      "minStockKg": 12,
+      "costPerKg": 126,
+      "image": "assets/img/especialidades-oaxaca.jpg",
+      "badge": "Receta de la Casa",
+      "shortDesc": "Cecina delgada marinada artesanalmente con chile guajillo, ajo criollo y especias de la casa.",
+      "howToAsk": "Lista para asar al comal o carbón; pídela en tiras por peso o empacada para viaje.",
+      "cutOptions": [
+        "Tiras listas para comal/carbón",
+        "Cortada en fajitas para tacos",
+        "Empacada especial para llevar"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-guajillo", "gramsPerKg": 45 },
+        { "spiceId": "sp-ajo", "gramsPerKg": 20 },
+        { "spiceId": "sp-comino", "gramsPerKg": 6 },
+        { "spiceId": "sp-sal", "gramsPerKg": 18 }
+      ],
+      "active": true
+    },
+    {
+      "id": "prod-chorizo",
+      "name": "Chorizo Oaxaqueño Artesanal",
+      "category": "Especialidades y Adobados",
+      "anatomyZone": "papada",
+      "pricePerKg": 168,
+      "avgPieceWeightKg": 0.12,
+      "pieceLabel": "bolita/tramo (~120g)",
+      "stockKg": 3.8,
+      "minStockKg": 10,
+      "costPerKg": 110,
+      "image": "assets/img/especialidades-oaxaca.jpg",
+      "badge": "Artesanal 100%",
+      "shortDesc": "Elaborado en casa con carne selecta de cerdo, papada, vinagre suave, chiles secos y especias recién molidas.",
+      "howToAsk": "Pídelo por bolitas, por medio kilo o kilo completo para asar, con huevo o enfrijoladas.",
+      "cutOptions": [
+        "En bolitas tradicionales",
+        "Suelto sin tripa para guisar",
+        "Oreado para asador"
+      ],
+      "spicesUsed": [
+        { "spiceId": "sp-guajillo", "gramsPerKg": 50 },
+        { "spiceId": "sp-ajo", "gramsPerKg": 18 },
+        { "spiceId": "sp-comino", "gramsPerKg": 8 },
+        { "spiceId": "sp-oregano", "gramsPerKg": 10 }
+      ],
+      "active": true
+    }
+  ],
+  "spices": [
+    {
+      "id": "sp-guajillo",
+      "name": "Chile Guajillo y Ancho Selecto",
+      "unit": "kg",
+      "stock": 1.4,
+      "minStock": 4.0,
+      "costPerUnit": 165,
+      "usageNote": "Base para cecina enchilada, chorizo artesanal y adobos"
+    },
+    {
+      "id": "sp-ajo",
+      "name": "Ajo Criollo Pelado / Granulado",
+      "unit": "kg",
+      "stock": 1.8,
+      "minStock": 3.5,
+      "costPerUnit": 120,
+      "usageNote": "Indispensable en marinados, chorizo, cecina y carnitas"
+    },
+    {
+      "id": "sp-sal",
+      "name": "Sal de Grano Artesanal",
+      "unit": "kg",
+      "stock": 8.5,
+      "minStock": 6.0,
+      "costPerUnit": 24,
+      "usageNote": "Salazón de chicharrón, cecina y cortes parrilleros"
+    },
+    {
+      "id": "sp-achiote",
+      "name": "Pasta de Achiote Puro",
+      "unit": "kg",
+      "stock": 0.9,
+      "minStock": 2.5,
+      "costPerUnit": 145,
+      "usageNote": "Preparación de carne al pastor y cochinita pibil"
+    },
+    {
+      "id": "sp-pimienta",
+      "name": "Pimienta Negra y Gorda Entera",
+      "unit": "kg",
+      "stock": 0.6,
+      "minStock": 1.5,
+      "costPerUnit": 240,
+      "usageNote": "Sazonador de chuletas, lomo y embutidos"
+    },
+    {
+      "id": "sp-comino",
+      "name": "Comino Entero Molido en Casa",
+      "unit": "kg",
+      "stock": 0.7,
+      "minStock": 1.2,
+      "costPerUnit": 190,
+      "usageNote": "Toque tradicional para adobos, costilla y chorizo"
+    },
+    {
+      "id": "sp-oregano",
+      "name": "Orégano Oaxaqueño Aromático",
+      "unit": "kg",
+      "stock": 1.3,
+      "minStock": 1.0,
+      "costPerUnit": 130,
+      "usageNote": "Pozole, chorizo y marinados cítricos"
+    },
+    {
+      "id": "sp-laurel",
+      "name": "Hojas de Laurel y Tomillo",
+      "unit": "kg",
+      "stock": 0.8,
+      "minStock": 0.8,
+      "costPerUnit": 150,
+      "usageNote": "Hierbas de olor para carnitas, pierna y chamorro"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "rec-1",
+      "title": "Costillitas de Cerdo en Salsa de Chile Morita",
+      "prepTime": "45 min",
+      "servings": "5 personas",
+      "difficulty": "Fácil",
+      "productId": "prod-costilla",
+      "recommendedKg": 1.5,
+      "howToOrderTip": "Pide 1.5 kg de Costilla Cargada cortada en trozos pequeños de 4 cm con poco exceso de grasa.",
+      "spicesSummary": "Chile morita/guajillo, 3 dientes de ajo, pizca de comino, tomate verde y sal de grano.",
+      "steps": [
+        "Cuece los trozos de costilla en agua apenas cubriéndolos con ajo, cebolla y sal de grano hasta que el agua evapore y doren en su propia grasita.",
+        "Asa tomates verdes, chile morita, guajillo y ajo; licúa con una pizca de comino recién molido.",
+        "Vierte la salsa sobre la costilla dorada y deja hervir 12 minutos a fuego bajo hasta espesar."
+      ]
+    },
+    {
+      "id": "rec-2",
+      "title": "Tacos al Pastor Caseros / Carne Adobada",
+      "prepTime": "35 min + marinado",
+      "servings": "6 personas",
+      "difficulty": "Media",
+      "productId": "prod-aguja",
+      "recommendedKg": 1.5,
+      "howToOrderTip": "Pide 1.5 kg de Aguja de Cerdo (Espaldilla) rebanada en bisteces delgados tipo taquero.",
+      "spicesSummary": "Pasta de achiote, chile guajillo, jugo de naranja/piña, ajo, comino y orégano.",
+      "steps": [
+        "Licúa guajillo hidratado con pasta de achiote, ajo, jugo de piña, vinagre suave, orégano y sal.",
+        "Unta cada bistec de aguja con el adobo y deja reposar al menos 1 hora en refrigeración.",
+        "Asa a fuego alto en sartén de hierro o carbón con trocitos de piña y cebolla picada."
+      ]
+    },
+    {
+      "id": "rec-3",
+      "title": "Chicharrón Norteño Crujiente de Panceta",
+      "prepTime": "50 min",
+      "servings": "4 personas",
+      "difficulty": "Fácil",
+      "productId": "prod-panceta",
+      "recommendedKg": 1.2,
+      "howToOrderTip": "Pide 1.2 kg de Panceta fresca en tiras de 3 cm con la piel cuadriculada sin cortar toda la carne.",
+      "spicesSummary": "Sal de grano abundante, bicarbonato (pizca en la piel) y limón para acompañar.",
+      "steps": [
+        "Seca muy bien las tiras de panceta y frota sal de grano generosamente entre los cortes.",
+        "Cocina en cazo con un fondo de agua hasta evaporar y dorar en su manteca (o 35 min a 200°C en freidora de aire).",
+        "Sirve recién salido con guacamole, pico de gallo y tortillas calientes."
+      ]
+    },
+    {
+      "id": "rec-4",
+      "title": "Medallones de Lomo Jugosos al Ajo y Romero",
+      "prepTime": "25 min",
+      "servings": "4 personas",
+      "difficulty": "Fácil",
+      "productId": "prod-lomo",
+      "recommendedKg": 1.0,
+      "howToOrderTip": "Pide 1 kg de Lomo Limpio cortado en 4 medallones gruesos de 250g cada uno.",
+      "spicesSummary": "Pimienta negra quebrada, ajo laminado, mantequilla y sal de grano.",
+      "steps": [
+        "Salpimienta los medallones por ambos lados 10 minutos antes de llevar al sartén.",
+        "Sella 4 minutos por lado en sartén caliente; agrega ajo, mantequilla y baña los medallones.",
+        "Deja reposar 5 minutos antes de cortar para conservar todos sus jugos."
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "CC-1001",
+      "createdAt": "2026-12-01T09:15:00-06:00",
+      "customerName": "María Elena Juárez",
+      "customerPhone": "9511884320",
+      "deliveryType": "domicilio",
+      "branchId": "branch-matriz",
+      "address": "Calle Macedonio Alcalá #412, Centro, Oaxaca",
+      "reference": "Portón verde frente a cafetería, tocar timbre 2",
+      "scheduledTime": "Hoy 2:00 PM",
+      "paymentMethod": "deposito",
+      "paymentAccountName": "BBVA México",
+      "paymentStatus": "verificando",
+      "status": "en_preparacion",
+      "items": [
+        {
+          "productId": "prod-costilla",
+          "name": "Costilla Cargada de Cerdo",
+          "unitMode": "kg",
+          "quantityInput": 1.5,
+          "weightKg": 1.5,
+          "pricePerKg": 148,
+          "subtotal": 222,
+          "cutOption": "En trozos para guisado (4 cm)"
+        },
+        {
+          "productId": "prod-chorizo",
+          "name": "Chorizo Oaxaqueño Artesanal",
+          "unitMode": "gramos",
+          "quantityInput": 500,
+          "weightKg": 0.5,
+          "pricePerKg": 168,
+          "subtotal": 84,
+          "cutOption": "En bolitas tradicionales"
+        }
+      ],
+      "deliveryFee": 35,
+      "total": 341,
+      "notes": "Por favor que el chorizo venga bien oreado."
+    },
+    {
+      "id": "CC-1002",
+      "createdAt": "2026-12-01T11:20:00-06:00",
+      "customerName": "Roberto Hernández",
+      "customerPhone": "9513109921",
+      "deliveryType": "apartado",
+      "branchId": "branch-suc1",
+      "address": "Recoge en Sucursal Reforma / Norte",
+      "reference": "Pasa saliendo del trabajo",
+      "scheduledTime": "Hoy 4:30 PM",
+      "paymentMethod": "mercadopago",
+      "paymentAccountName": "Mercado Pago Checkout",
+      "paymentStatus": "pagado",
+      "status": "apartado",
+      "items": [
+        {
+          "productId": "prod-cecina",
+          "name": "Cecina Enchilada de Cerdo Carmelita",
+          "unitMode": "kg",
+          "quantityInput": 2,
+          "weightKg": 2,
+          "pricePerKg": 185,
+          "subtotal": 370,
+          "cutOption": "Tiras listas para comal/carbón"
+        },
+        {
+          "productId": "prod-chuleta",
+          "name": "Chuleta Natural de Lomo",
+          "unitMode": "piezas",
+          "quantityInput": 6,
+          "weightKg": 1.08,
+          "pricePerKg": 144,
+          "subtotal": 155.52,
+          "cutOption": "Corte grueso para parrilla"
+        }
+      ],
+      "deliveryFee": 0,
+      "total": 525.52,
+      "notes": "Apartado pagado para parrillada familiar."
+    }
+  ],
+  "sales": [
+    {
+      "id": "VTA-501",
+      "date": "2026-11-29T10:30:00-06:00",
+      "channel": "mostrador",
+      "productId": "prod-costilla",
+      "productName": "Costilla Cargada de Cerdo",
+      "weightKg": 6.5,
+      "total": 962,
+      "paymentMethod": "Efectivo",
+      "note": "Ventas matutinas mostrador"
+    },
+    {
+      "id": "VTA-502",
+      "date": "2026-11-30T12:15:00-06:00",
+      "channel": "mostrador",
+      "productId": "prod-cecina",
+      "productName": "Cecina Enchilada de Cerdo Carmelita",
+      "weightKg": 5.0,
+      "total": 925,
+      "paymentMethod": "Transferencia",
+      "note": "Pedido domingo familiar"
+    },
+    {
+      "id": "VTA-503",
+      "date": "2026-11-30T14:00:00-06:00",
+      "channel": "mostrador",
+      "productId": "prod-pierna",
+      "productName": "Pierna de Cerdo Selecta",
+      "weightKg": 8.0,
+      "total": 1088,
+      "paymentMethod": "Efectivo",
+      "note": "Milanesas y trozo para evento"
+    },
+    {
+      "id": "VTA-504",
+      "date": "2026-12-01T08:45:00-06:00",
+      "channel": "mostrador",
+      "productId": "prod-chorizo",
+      "productName": "Chorizo Oaxaqueño Artesanal",
+      "weightKg": 4.2,
+      "total": 705.6,
+      "paymentMethod": "Efectivo",
+      "note": "Venta temprano mercado"
+    },
+    {
+      "id": "VTA-505",
+      "date": "2026-12-01T10:10:00-06:00",
+      "channel": "mostrador",
+      "productId": "prod-aguja",
+      "productName": "Aguja Norteña / Espaldilla de Cerdo",
+      "weightKg": 5.5,
+      "total": 781,
+      "paymentMethod": "Efectivo",
+      "note": "Taquería cliente frecuente"
+    }
+  ],
+  "purchases": [
+    {
+      "id": "CMP-201",
+      "date": "2026-11-28T06:15:00-06:00",
+      "itemType": "meat",
+      "itemId": "prod-lomo",
+      "itemName": "Canal / Lotes Lomo y Chuleta",
+      "supplier": "Rastro TIF Valles Centrales",
+      "quantity": 25,
+      "unit": "kg",
+      "totalCost": 2800,
+      "note": "Entrega fresca matutina"
+    },
+    {
+      "id": "CMP-202",
+      "date": "2026-11-29T07:00:00-06:00",
+      "itemType": "spice",
+      "itemId": "sp-sal",
+      "itemName": "Sal de Grano Artesanal",
+      "supplier": "Abastos Central Oaxaca",
+      "quantity": 10,
+      "unit": "kg",
+      "totalCost": 240,
+      "note": "Costal limpio para cecina"
+    }
+  ]
+}

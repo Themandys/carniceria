@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carnicería Carmelita | Cortes Frescos, Pedidos y Entrega a Domicilio</title>
+  <meta name="description" content="Carnicería Carmelita: cortes frescos de cerdo y especialidades oaxaqueñas por gramos, kilos o piezas. Apartados en sucursal y servicio a domicilio." />
+
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Maps CSS -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+
+  <!-- Estilos Crystal Glassmorphism -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Orbes ambientales para efecto Crystal Glassmorphism -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Barra Superior Informativa -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span id="topSchedule">🕒 Lunes a Domingo de 6:30 AM a 6:00 PM · Cortes recién salidos</span>
+      <div class="topbar-links">
+        <a id="topWhatsappLink" href="https://wa.me/529512047116" target="_blank" rel="noopener">
+          📱 WhatsApp Directo: <strong id="topWhatsappText">+52 951 204 7116</strong>
+        </a>
+        <a href="admin.html" class="admin-pill-link" title="Panel Administrativo">🔐 Panel Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación Principal Crystal -->
+  <header class="navbar glass-panel">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-emblem">🥩</span>
+        <div>
+          <span class="brand-title" id="navShopName">Carnicería Carmelita</span>
+          <span class="brand-sub" id="navSlogan">Frescura y Tradición Familiar</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#catalogo">Cortes y Precios</a>
+        <a href="#anatomia">Anatomía del Puerquito</a>
+        <a href="#recetas">Recetas y Cómo Pedir</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#ubicaciones">Sucursales</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-cart glass-btn" id="openCartBtn" aria-label="Ver carrito de compras">
+          <span>🛒</span>
+          <span class="cart-label">Mi Pedido</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO PRINCIPAL CRYSTAL -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="crystal-badge" id="heroBadge">✨ Calidad Artesanal Garantizada · Cortes Frescos del Día</div>
+          <h1 id="heroTitle">La excelencia en cortes frescos directo a tu mesa</h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Selecciona tus piezas exactas por <strong>gramos, kilos o piezas</strong>. Apartamos tu pedido para recoger sin filas o lo enviamos hasta tu domicilio.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalogo" class="btn btn-primary btn-lg">Hacer Pedido Ahora</a>
+            <a href="#anatomia" class="btn btn-crystal btn-lg">🐷 Explorar el Puerquito</a>
+            <a id="heroWhatsappBtn" href="https://wa.me/529512047116?text=Hola%20Carnicer%C3%ADa%20Carmelita%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+              💬 WhatsApp Directo
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-card glass-card">
+              <span class="hl-icon">⚖️</span>
+              <div>
+                <strong>Compra Exacta</strong>
+                <small>Gramos, kilos o piezas</small>
+              </div>
+            </div>
+            <div class="highlight-card glass-card">
+              <span class="hl-icon">🛵</span>
+              <div>
+                <strong>Domicilio o Apartado</strong>
+                <small id="heroDeliveryNote">Envío gratis desde $450</small>
+              </div>
+            </div>
+            <div class="highlight-card glass-card">
+              <span class="hl-icon">💳</span>
+              <div>
+                <strong>Pago Seguro</strong>
+                <small>Mercado Pago o Depósito</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame glass-card">
+            <img src="assets/img/hero-butcher.jpg" alt="Cortes selectos de Carnicería Carmelita" class="hero-img" />
+            <div class="floating-crystal-tag tag-top">
+              <span class="dot-live"></span>
+              <div>
+                <strong>Corte al Momento</strong>
+                <small>Como se lo pidas al carnicero</small>
+              </div>
+            </div>
+            <div class="floating-crystal-tag tag-bottom">
+              <span>🏆</span>
+              <div>
+                <strong>Receta Oaxaqueña</strong>
+                <small>Cecina y Chorizo de la Casa</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE PIEZAS Y ESPECIALIDADES -->
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Mostrador Digital Crystal</span>
+            <h2>Nuestras Piezas y Cortes Frescos</h2>
+            <p>Elige si deseas pedir por <strong>gramos</strong>, <strong>kilos</strong> o <strong>piezas</strong>, y selecciona cómo quieres que preparemos tu corte.</p>
+          </div>
+          <div class="catalog-controls">
+            <div class="search-box glass-input-wrap">
+              <span>🔍</span>
+              <input type="search" id="searchInput" placeholder="Buscar lomo, costilla, chorizo..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="categoryFilters">
+          <button class="pill active" data-cat="all">Todos los Cortes</button>
+          <button class="pill" data-cat="Cerdo Fresco">Cerdo Fresco</button>
+          <button class="pill" data-cat="Especialidades y Adobados">Especialidades y Adobados</button>
+          <button class="pill" data-cat="available">En Existencia Hoy</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Renderizado dinámico por app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ANATOMÍA INTERACTIVA DEL PUERQUITO -->
+    <section id="anatomia" class="section section-alt">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Guía Visual Interactiva</span>
+          <h2>🐷 Anatomía del Puerquito Carmelita</h2>
+          <p>Haz clic en cualquier parte del puerquito para descubrir qué piezas salen de cada región, para qué guiso sirven y cómo pedirlas.</p>
+        </div>
+
+        <div class="anatomy-layout">
+          <div class="anatomy-stage glass-card">
+            <div class="anatomy-hint">👆 Toca una zona del puerquito para inspeccionar sus cortes</div>
+            <div id="pigSvgContainer" class="pig-svg-wrapper"></div>
+            <div class="zone-quick-buttons" id="zoneQuickButtons"></div>
+          </div>
+
+          <div class="anatomy-detail glass-card" id="anatomyDetailPanel">
+            <!-- Detalle dinámico al seleccionar parte del puerquito -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE RECETAS Y CÓMO PEDIR LA PIEZA -->
+    <section id="recetas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Sazón y Consejos del Maestro Carnicero</span>
+            <h2>Recetas y Cómo Pedir tu Pieza</h2>
+            <p>¿No sabes exactamente cómo pedir el corte en el mostrador? Aquí te decimos el secreto exacto y las especias ideales.</p>
+          </div>
+        </div>
+
+        <div class="recipes-grid" id="recipesGrid">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI CALCULADORA DE PORCIONES, CORTES Y ESPECIAS -->
+    <section id="calculadora" class="section section-alt">
+      <div class="container">
+        <div class="calculator-shell glass-card">
+          <div class="calc-left">
+            <span class="eyebrow">Herramienta Inteligente</span>
+            <h2>🧮 Calculadora de Carne y Especias</h2>
+            <p>Calcula cuántos kilos de carne y qué cantidad exacta de especias necesitas según tus invitados y el platillo que vas a preparar.</p>
+
+            <form id="portionCalcForm" class="calc-form">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="calcAdults">Adultos</label>
+                  <input type="number" id="calcAdults" min="1" max="300" value="6" class="glass-input" />
+                </div>
+                <div class="field">
+                  <label for="calcKids">Niños</label>
+                  <input type="number" id="calcKids" min="0" max="200" value="2" class="glass-input" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="calcMealType">¿Qué van a cocinar?</label>
+                <select id="calcMealType" class="glass-input">
+                  <option value="parrillada">🔥 Parrillada / Asado Familiar (Costilla, Chuleta, Chorizo)</option>
+                  <option value="pastor">🌮 Taquiza al Pastor / Adobada (Aguja y Cecina Enchilada)</option>
+                  <option value="carnitas">🥘 Carnitas Tradicionales Surtidas (Costilla, Panceta, Pierna, Chamorro)</option>
+                  <option value="pozole">🍲 Pozole Tradicional Oaxaqueño (Cabeza/Cachete y Pierna)</option>
+                  <option value="guisado">🌶️ Guisado Casero en Salsa (Costilla cargada o Pierna en trozos)</option>
+                  <option value="horno">🍽️ Cena Especial al Horno (Lomo limpio y Pierna)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="calcAppetite">Nivel de porción</label>
+                <select id="calcAppetite" class="glass-input">
+                  <option value="1">Porción normal (250g crudos por adulto)</option>
+                  <option value="1.25">Buen diente / Fiesta abundante (310g por adulto)</option>
+                  <option value="0.8">Ligero / Con varias guarniciones (200g por adulto)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Calcular Piezas y Especias</button>
+            </form>
+          </div>
+
+          <div class="calc-right" id="calcResultBox">
+            <!-- Resultado dinámico -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA INTERACTIVO DE MATRIZ Y SUCURSALES -->
+    <section id="ubicaciones" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Cobertura y Puntos de Entrega</span>
+            <h2>📍 Matriz y Sucursales Carnicería Carmelita</h2>
+            <p>Ubica nuestra Matriz principal y sucursales para recoger tus apartados o verificar cobertura de entrega a domicilio.</p>
+          </div>
+        </div>
+
+        <div class="locations-grid">
+          <div class="branches-list" id="publicBranchesList">
+            <!-- Tarjetas de sucursales -->
+          </div>
+          <div class="map-card glass-card">
+            <div id="publicMap" class="leaflet-map-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer glass-panel">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-emblem">🥩</span>
+          <div>
+            <span class="brand-title" id="footerShopName">Carnicería Carmelita</span>
+            <span class="brand-sub">Calidad, peso exacto y confianza familiar</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Pedidos en línea con entrega a domicilio, apartados en sucursal, cortes personalizados al gusto y atención inmediata por WhatsApp.
+        </p>
+      </div>
+
+      <div>
+        <h4>Secciones Rápidas</h4>
+        <ul class="footer-links">
+          <li><a href="#catalogo">Catálogo de Piezas</a></li>
+          <li><a href="#anatomia">Anatomía del Puerquito</a></li>
+          <li><a href="#recetas">Recetas y Recomendaciones</a></li>
+          <li><a href="#calculadora">Calculadora de Porciones</a></li>
+          <li><a href="#ubicaciones">Mapa de Matriz y Sucursales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contacto y Administración</h4>
+        <ul class="footer-links">
+          <li><a id="footerWhatsapp" href="https://wa.me/529512047116" target="_blank" rel="noopener">📱 WhatsApp: +52 951 204 7116</a></li>
+          <li id="footerSchedule">🕒 Lun - Dom: 6:30 AM - 6:00 PM</li>
+          <li><a href="admin.html">🔐 Acceso Administrador (/admin)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© 2026 Carnicería Carmelita · Sitio Web Responsivo Desarrollado como Proyecto Final.</small>
+    </div>
+  </footer>
+
+  <!-- DRAWER DEL CARRITO Y CHECKOUT COMPLETO -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer glass-panel" id="cartDrawer" aria-label="Carrito y Pedido">
+    <div class="drawer-header">
+      <div>
+        <h3>🛒 Tu Pedido en Carmelita</h3>
+        <small id="cartSubtitle">Revisa tus piezas y elige entrega o apartado</small>
+      </div>
+      <button class="icon-close" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartDrawerBody">
+      <!-- Lista de items + Formulario Checkout -->
+      <div id="cartItemsContainer"></div>
+
+      <form id="checkoutForm" class="checkout-form hidden">
+        <div class="divider-title">1. Modalidad de Entrega</div>
+        <div class="delivery-toggle">
+          <label class="radio-card active" id="lblDomicilio">
+            <input type="radio" name="deliveryType" value="domicilio" checked />
+            <span>🛵 Entrega a Domicilio</span>
+          </label>
+          <label class="radio-card" id="lblApartado">
+            <input type="radio" name="deliveryType" value="apartado" />
+            <span>🏪 Apartar (Recoger)</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="chkBranch">Sucursal que atiende tu pedido</label>
+          <select id="chkBranch" class="glass-input"></select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="chkName">Tu Nombre Completo *</label>
+            <input type="text" id="chkName" required placeholder="Ej. Juan Pérez" class="glass-input" />
+          </div>
+          <div class="field">
+            <label for="chkPhone">Tu Teléfono / WhatsApp *</label>
+            <input type="tel" id="chkPhone" required placeholder="Ej. 951 123 4567" class="glass-input" />
+          </div>
+        </div>
+
+        <div id="deliveryAddressFields">
+          <div class="field">
+            <label for="chkAddress">Dirección completa de entrega *</label>
+            <input type="text" id="chkAddress" placeholder="Calle, número, colonia..." class="glass-input" />
+          </div>
+          <div class="field">
+            <label for="chkReference">Referencias del domicilio</label>
+            <input type="text" id="chkReference" placeholder="Color de fachada, entre qué calles..." class="glass-input" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="chkTime">Horario deseado (Entrega o Recolección)</label>
+          <input type="text" id="chkTime" placeholder="Ej. Hoy a las 2:30 PM / En cuanto esté listo" value="Lo antes posible" class="glass-input" />
+        </div>
+
+        <div class="divider-title">2. Método de Pago</div>
+        <div class="payment-methods" id="paymentMethodsBox">
+          <label class="pay-option active" data-pay="mercadopago">
+            <input type="radio" name="paymentMethod" value="mercadopago" checked />
+            <div>
+              <strong>💳 Mercado Pago</strong>
+              <small>Tarjeta débito/crédito, saldo MP o transferencia segura</small>
+            </div>
+          </label>
+
+          <label class="pay-option" data-pay="deposito">
+            <input type="radio" name="paymentMethod" value="deposito" />
+            <div>
+              <strong>🏦 Depósito o Transferencia Bancaria / OXXO</strong>
+              <small>Elige a qué cuenta autorizada depositar y envía tu ticket</small>
+            </div>
+          </label>
+
+          <label class="pay-option" data-pay="efectivo" id="cashOptionWrap">
+            <input type="radio" name="paymentMethod" value="efectivo" />
+            <div>
+              <strong>💵 Pago al Recibir / En Mostrador</strong>
+              <small>Paga en efectivo al momento de la entrega</small>
+            </div>
+          </label>
+        </div>
+
+        <!-- Selector de Cuenta de Depósito (administrable desde /admin) -->
+        <div id="bankDepositBox" class="bank-deposit-box hidden">
+          <label for="chkBankSelect">Selecciona la cuenta a depositar:</label>
+          <select id="chkBankSelect" class="glass-input"></select>
+          <div id="selectedBankDetails" class="bank-details-card"></div>
+        </div>
+
+        <div class="field">
+          <label for="chkNotes">Indicaciones adicionales para el carnicero</label>
+          <textarea id="chkNotes" rows="2" placeholder="Ej. Empacar por separado medio kilo y medio kilo..." class="glass-input"></textarea>
+        </div>
+
+        <div class="totals-box glass-card">
+          <div class="tot-row"><span>Subtotal cortes:</span><strong id="sumSubtotal">$0.00</strong></div>
+          <div class="tot-row"><span>Envío a domicilio:</span><strong id="sumDelivery">$0.00</strong></div>
+          <div class="tot-row tot-final"><span>Total a pagar:</span><strong id="sumTotal">$0.00</strong></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitOrderBtn">
+          Confirmar Pedido
+        </button>
+      </form>
+
+      <!-- Pantalla de éxito de pedido -->
+      <div id="orderSuccessBox" class="order-success-box hidden"></div>
+    </div>
+  </aside>
+
+  <!-- ASISTENTE VIRTUAL "DON CARMELO" + BOTÓN WHATSAPP FLOTANTE -->
+  <div class="floating-widgets">
+    <a id="fabWhatsapp" href="https://wa.me/529512047116?text=Hola%20Carnicer%C3%ADa%20Carmelita%2C%20me%20gustar%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener" class="fab-whatsapp" title="Pedir por WhatsApp">
+      💬 <span>WhatsApp</span>
+    </a>
+    <button class="fab-assistant" id="toggleChatBtn" title="Preguntar a Don Carmelo (Asesor Carnicero)">
+      🧑‍🍳 <span>Asesor Carnicero</span>
+    </button>
+  </div>
+
+  <div class="chat-widget glass-panel hidden" id="chatWidget">
+    <div class="chat-header">
+      <div>
+        <strong>🧑‍🍳 Don Carmelo · Asesor Virtual</strong>
+        <small>Recomendaciones de cortes, precios y recetas</small>
+      </div>
+      <button class="icon-close" id="closeChatBtn">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">
+        ¡Hola! Bienvenido a <strong>Carnicería Carmelita</strong>. Pregúntame qué pieza llevar para tacos, pozole, asado o consulta precios y formas de pago.
+      </div>
+    </div>
+    <div class="chat-quick-chips">
+      <button type="button" class="chip-q" data-q="¿Qué corte me recomiendas para tacos al pastor?">🌮 Corte para pastor</button>
+      <button type="button" class="chip-q" data-q="¿Qué me recomiendas para asar al carbón?">🔥 Para asar</button>
+      <button type="button" class="chip-q" data-q="¿Cuáles son sus precios y formas de pago?">💳 Precios y pagos</button>
+    </div>
+    <form id="chatForm" class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Escribe tu duda aquí..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+    </form>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/store-service.js"></script>
+  <script src="js/pig-anatomy.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

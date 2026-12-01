@@ -1,0 +1,28 @@
+{
+  "name": "carniceria-carmelita",
+  "version": "1.0.0",
+  "description": "Sistema Web Integral de Comercio Electrónico, Inventario, Anatomía Interactiva y Administración para Carnicería Carmelita",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "carniceria",
+    "ecommerce",
+    "punto-de-venta",
+    "inventario",
+    "mercadopago",
+    "leaflet",
+    "glassmorphism"
+  ],
+  "author": "Carnicería Carmelita",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

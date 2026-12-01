@@ -1,0 +1,117 @@
+# 📄 Documentación del Proyecto Final: Carnicería Carmelita
+
+**Proyecto:** Sistema Web de Comercio Electrónico, Guía Anatómica Interactiva y Administración Integral para *Carnicería Carmelita*  
+**Área Temática:** Comercio Local, Servicios Alimentarios y Productividad PyME  
+**Fecha de Entrega:** Diciembre 2026  
+
+---
+
+## 1. Planteamiento de la Necesidad y Propósito del Sitio
+
+Los negocios familiares tradicionales, como **Carnicería Carmelita**, enfrentan tres retos cotidianos principales:
+1. **Atención digital y pedidos anticipados:** Muchos clientes desean apartar cortes frescos para recoger sin hacer fila o solicitar entrega a domicilio especificando exactamente cuántos **gramos, kilos o piezas** requieren y el tipo de corte (en bistec, trozos para guisado, tira entera, etc.).
+2. **Orientación al consumidor:** Frecuentemente los clientes desconocen qué pieza proviene de cada parte del cerdo o cómo pedir el corte exacto para su receta.
+3. **Control interno de inventario e insumos:** El administrador necesita llevar registro de ventas en mostrador, compras a proveedores, existencias reales y saber con precisión **qué corte de carne o qué especia (guajillo, ajo, achiote, sal de grano, comino) hace falta comprar primero** según la rotación del negocio.
+
+**Solución desarrollada:** Una aplicación web completa con un **Lobby Público estilo Crystal** enfocado en la experiencia del cliente y un **Panel Administrativo (`/admin`)** protegido por inicio de sesión para gestionar operaciones, stock, pagos digitales y geolocalización de sucursales.
+
+---
+
+## 2. Tecnologías Utilizadas
+
+### 2.1 Tecnologías Base (Obligatorias)
+- **HTML5 Semántico:** Estructuración accesible mediante etiquetas semánticas (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`), formularios validados y gráficos vectoriales escalables (`<svg>`).
+- **CSS3 Moderno (Crystal Glassmorphism & Responsive Design):** Uso de variables CSS (`:root`), `backdrop-filter: blur()`, CSS Grid, Flexbox y *media queries* para garantizar visualización fluida en teléfonos móviles, tabletas y monitores de escritorio.
+- **JavaScript (ES6+):** Manipulación reactiva del DOM, delegación de eventos, consumo asíncrono de APIs mediante `fetch` (`async/await`), cálculos dinámicos de unidades de peso y almacenamiento de respaldo en `localStorage`.
+
+### 2.2 Tecnologías Adicionales Incorporadas (Valor Agregado)
+- **Node.js + Express (`server.js`):** Servidor backend con arquitectura **API REST** para gestionar productos, especias, pedidos, ventas, compras, sucursales y autenticación administrativa.
+- **Persistencia Híbrida (`data/db.json` + `StoreService`):** Persistencia en servidor JSON con capa de respaldo automático en navegador para asegurar disponibilidad tanto en hosting Node.js en la nube como en servidores estáticos.
+- **API de Mercado Pago Checkout Pro:** Endpoint `/api/mercadopago/create-preference` que conecta con `https://api.mercadopago.com/checkout/preferences` utilizando las credenciales configurables desde `/admin` (con soporte Sandbox/Demo y Producción).
+- **Leaflet.js 1.9.4 + OpenStreetMap (sin API key):** Mapas interactivos tanto en el Lobby Público (mostrando Matriz, Sucursales y radio de cobertura) como en `/admin` (permitiendo fijar ubicaciones haciendo clic sobre el mapa).
+- **Chart.js 4.4.3:** Visualización gráfica en tiempo real del stock actual contra el stock mínimo y distribución de ingresos por canal.
+- **Chatbot / Asesor Virtual ("Don Carmelo"):** Asistente conversacional conectado al endpoint `/api/assistant` que orienta al usuario sobre cortes, precios, recetas y pagos.
+- **Librerías incluidas en el propio proyecto (`public/vendor/`):** Leaflet y Chart.js se sirven desde el mismo servidor en lugar de un CDN externo, así el sitio no depende de servicios de terceros para cargar y no se instala ninguna extensión adicional. Las únicas dependencias de Node son `express` y `cors`.
+- **Integración WhatsApp Click-to-Chat (`+52 951 204 7116`):** Generación estructurada de folios de pedido, desglose de cortes y avisos de seguimiento del administrador al cliente.
+
+---
+
+## 3. Especificación del Uso de Inteligencia Artificial y Comprensión Técnica
+
+De acuerdo con los lineamientos de evaluación del proyecto:
+
+### ¿Cómo se utilizó la Inteligencia Artificial como apoyo?
+1. **Diseño de arquitectura y estructuración modular:** Apoyo para organizar la separación limpia entre el servidor Express (`server.js`), la capa de datos unificada (`public/js/store-service.js`), el lobby público (`public/js/app.js`) y el panel administrativo (`public/js/admin.js`).
+2. **Generación de recursos gráficos culinarios y trazado SVG:** Generación de las 4 fotografías ilustrativas de cortes cárnicos (`public/assets/img/*.jpg`) y apoyo en el trazado de coordenadas vectoriales `<path>` para el diagrama interactivo **Anatomía del Puerquito** (`public/js/pig-anatomy.js`).
+3. **Revisión, pruebas y endurecimiento final (Claude, asistente de IA de Anthropic):** En la etapa final se usó IA para revisar el código completo, ejecutar pruebas automatizadas de navegador (Playwright) sobre todos los flujos, detectar y corregir un fallo de seguridad en el login del panel, mover Leaflet y Chart.js a archivos locales, ajustar la vista móvil y redactar esta documentación y el proceso de publicación.
+4. **Formulación del algoritmo de la Calculadora de Abasto:** Apoyo para modelar la fórmula de prioridad que pondera déficit de stock mínimo, ventas acumuladas, pedidos activos y consumo proporcional de especias por kilo de carne preparada.
+
+### Resumen Técnico de Funcionamiento (Para Defensa y Exposición)
+- **Conversión de unidades en el carrito (`computeWeightKg` en `app.js`):** Todo pedido en `gramos` se divide entre `1000`, en `kilos` se toma directo y en `piezas` se multiplica por el peso promedio de la pieza (`avgPieceWeightKg`), garantizando que el precio (`weightKg * pricePerKg`) y el descuento en inventario sean matemáticamente exactos.
+- **Descuento y reposición de inventario (`server.js`):** Al registrar una venta POS (`POST /api/admin/sales`) o un pedido web (`POST /api/orders`), el backend resta los kilos del corte y descuenta proporcionalmente los gramos de especias asociados (`spicesUsed`). Al registrar una compra (`POST /api/admin/purchases`), suma la cantidad al stock correspondiente.
+- **Seguridad y sesiones:** Las rutas administrativas (`/api/admin/*`) verifican el encabezado `Authorization: Bearer <token>` mediante el middleware `requireAdmin`. El token está **firmado con HMAC-SHA256** y caduca en 12 horas. La contraseña del administrador se guarda como **hash `scrypt` con sal** (módulo `crypto` nativo de Node): la primera vez que se inicia sesión con la contraseña inicial, el servidor la convierte a hash automáticamente. Ni el hash ni el secreto de sesión se envían al navegador.
+- **Respaldo sin servidor (`store-service.js`):** Si el sitio se publica en un hosting solo estático (sin Node), la tienda y el panel siguen funcionando con `localStorage`. Este respaldo solo se activa cuando no hay backend; si el servidor responde un error real (por ejemplo, sesión no válida), el error se muestra y no se usa el respaldo.
+
+> ⚠️ **Antes de usarlo con clientes reales:** cambiar la contraseña inicial desde *Personalizar Sitio → Seguridad* y reemplazar las cuentas bancarias de ejemplo por las reales en *Mercado Pago y Cuentas*.
+
+---
+
+## 4. Pruebas Realizadas
+
+| ID | Módulo Probado | Caso de Prueba | Resultado Obtenido |
+|----|----------------|----------------|--------------------|
+| P-01 | Catálogo y Unidades | Seleccionar 500g de Chorizo, 1.5 kg de Costilla y 4 piezas de Chuleta | Cálculo exacto de peso en kg y subtotal en MXN; agregado correcto al carrito. |
+| P-02 | Anatomía del Puerquito | Clic en las 8 regiones del SVG interactivo | Resaltado visual de la zona, actualización de cortes derivados y botón rápido de compra funcional. |
+| P-03 | Checkout y Pagos | Crear pedido a domicilio con Depósito Bancario y con Mercado Pago | Generación de folio `#CC-XXXX`, descuento de stock, visualización de CLABE/cuenta y enlace prellenado a WhatsApp `+52 951 204 7116`. |
+| P-04 | Login y POS (`/admin`) | Iniciar sesión (`admin` / `carmelita2026`) y registrar venta en mostrador | Autenticación exitosa, registro de venta y disminución inmediata de stock en gráfica y tabla. |
+| P-05 | Calculadora de Abasto | Cambiar multiplicador a "Fin de Semana (1.35x)" y pulsar "Surtir" | Identificación de *Pierna de Cerdo* y *Chile Guajillo* como prioritarios; registro automático de compra. |
+| P-06 | Mapa de Sucursales | Hacer clic en coordenadas nuevas dentro del mapa de `/admin` y guardar sucursal | Captura automática de latitud/longitud y aparición inmediata del marcador en el mapa público. |
+| P-08 | Seguridad del Panel | Llamar `GET /api/admin/state` sin token, con token inventado y con contraseña incorrecta | Respuesta `401` en los tres casos; el panel vuelve a la pantalla de login. |
+| P-09 | Contraseña cifrada | Iniciar sesión con la contraseña inicial y revisar `data/db.json` | La contraseña queda guardada como `scrypt$<sal>$<hash>`, nunca en texto plano. |
+| P-10 | Panel completo (automatizado) | Script Playwright: venta POS, compra, alta de producto, nueva sucursal con clic en el mapa, llave pública de Mercado Pago, calculadora | Todos los registros aparecen en sus tablas y en el lobby público, sin errores de JavaScript en consola. |
+| P-07 | Diseño Responsivo | Inspección en resoluciones móvil (`375px`), tableta (`768px`) y escritorio (`1440px`) | Menú adaptable, rejillas responsivas sin desbordamiento horizontal y drawer táctil funcional. |
+
+---
+
+## 5. Proceso de Publicación en Internet
+
+### 5.1 Repositorio en GitHub
+- Repositorio: **`https://github.com/Themandys/carniceria`**
+- Comandos usados para subir el código:
+  ```bash
+  git init
+  git add .
+  git commit -m "Carnicería Carmelita: proyecto final"
+  git branch -M main
+  git remote add origin https://github.com/Themandys/carniceria.git
+  git push -u origin main
+  ```
+
+### 5.2 Publicación en Hostinger (`carniceriacarmelita`)
+
+**Opción A — Plan con Node.js (Business, Cloud o VPS). Recomendada, guarda los datos en el servidor:**
+1. En hPanel entrar a **Sitios web → Agregar sitio web → Aplicación web Node.js**.
+2. Elegir **Importar desde GitHub**, autorizar la cuenta y seleccionar el repositorio `Themandys/carniceria`, rama `main`.
+3. Configuración: versión de Node **20**, comando de compilación `npm install`, archivo de entrada `server.js`, comando de inicio `npm start`.
+4. (Opcional) Variable de entorno `SESSION_SECRET` con una cadena larga aleatoria.
+5. Asignar el dominio (por ejemplo `carniceriacarmelita.com`, o el subdominio temporal que da Hostinger) y desplegar.
+6. Verificar: `https://<dominio>/` (lobby) y `https://<dominio>/admin` (panel).
+
+**Opción B — Plan de hosting web sin Node (Premium/Single):**
+1. En hPanel abrir **Archivos → Administrador de archivos → `public_html`**.
+2. Subir **el contenido de la carpeta `public/`** (no la carpeta en sí).
+3. El sitio funciona completo, pero los datos del panel se guardan en el navegador de quien lo usa (respaldo `localStorage`), y el botón de Mercado Pago usa el modo demostración porque no hay servidor que guarde el Access Token.
+
+### 5.3 URL pública
+- Sitio: **https://carniceriacarmelita.com** *(actualizar con la URL final)*
+- Panel administrativo: **https://carniceriacarmelita.com/admin**
+
+---
+
+## 6. Cómo ejecutarlo localmente
+```bash
+npm install
+npm start
+# Lobby:  http://localhost:3000
+# Admin:  http://localhost:3000/admin   (admin / carmelita2026)
+```

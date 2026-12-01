@@ -21,7 +21,7 @@ Usa este guion práctico para presentar **Carnicería Carmelita** ante tu profes
 4. Confirma el pedido y muestra el folio generado (`#CC-XXXX`) junto con el botón directo que envía el pedido al **WhatsApp `+52 951 204 7116`**.
 
 ## Minuto 4: Demostración del Panel `/admin`
-1. Entra a `/admin` e inicia sesión (`admin` / `carmelita2026`).
+1. Entra a `/admin` e inicia sesión con tu usuario y contraseña de administrador (el formulario aparece vacío: nadie entra sin conocerla).
 2. Muestra el **Resumen con Gráficas (`Chart.js`)** y las alertas de piezas faltantes.
 3. Entra a **Registrar Ventas (POS)** y registra una venta rápida en mostrador.
 4. Entra a **Calculadora de Abasto**: muestra cómo calcula matemáticamente **qué pieza de carne y qué especia se necesitan más** y haz clic en **⚡ Surtir** para ver cómo suma al stock automáticamente.

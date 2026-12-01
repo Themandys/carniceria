@@ -52,7 +52,7 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 - **Seguridad y sesiones:** Las rutas administrativas (`/api/admin/*`) verifican el encabezado `Authorization: Bearer <token>` mediante el middleware `requireAdmin`. El token está **firmado con HMAC-SHA256** y caduca en 12 horas. La contraseña del administrador se guarda como **hash `scrypt` con sal** (módulo `crypto` nativo de Node): la primera vez que se inicia sesión con la contraseña inicial, el servidor la convierte a hash automáticamente. Ni el hash ni el secreto de sesión se envían al navegador.
 - **Respaldo sin servidor (`store-service.js`):** Si el sitio se publica en un hosting solo estático (sin Node), la tienda y el panel siguen funcionando con `localStorage`. Este respaldo solo se activa cuando no hay backend; si el servidor responde un error real (por ejemplo, sesión no válida), el error se muestra y no se usa el respaldo.
 
-> ⚠️ **Antes de usarlo con clientes reales:** cambiar la contraseña inicial desde *Personalizar Sitio → Seguridad* y reemplazar las cuentas bancarias de ejemplo por las reales en *Mercado Pago y Cuentas*.
+> ⚠️ **Antes de usarlo con clientes reales:** definir `ADMIN_PASSWORD` en el hosting (la contraseña `carmelita2026` es solo para pruebas locales) y reemplazar las cuentas bancarias de ejemplo por las reales en *Mercado Pago y Cuentas*.
 
 ---
 
@@ -69,6 +69,7 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 | P-08 | Seguridad del Panel | Llamar `GET /api/admin/state` sin token, con token inventado y con contraseña incorrecta | Respuesta `401` en los tres casos; el panel vuelve a la pantalla de login. |
 | P-09 | Contraseña cifrada | Iniciar sesión con la contraseña inicial y revisar `data/db.json` | La contraseña queda guardada como `scrypt$<sal>$<hash>`, nunca en texto plano. |
 | P-10 | Panel completo (automatizado) | Script Playwright: venta POS, compra, alta de producto, nueva sucursal con clic en el mapa, llave pública de Mercado Pago, calculadora | Todos los registros aparecen en sus tablas y en el lobby público, sin errores de JavaScript en consola. |
+| P-11 | Login sin datos prellenados | Abrir `/admin` en una ventana nueva | Los campos de usuario y contraseña aparecen vacíos y no se muestra ninguna contraseña en la página. |
 | P-07 | Diseño Responsivo | Inspección en resoluciones móvil (`375px`), tableta (`768px`) y escritorio (`1440px`) | Menú adaptable, rejillas responsivas sin desbordamiento horizontal y drawer táctil funcional. |
 
 ---
@@ -93,7 +94,7 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 1. En hPanel entrar a **Sitios web → Agregar sitio web → Aplicación web Node.js**.
 2. Elegir **Importar desde GitHub**, autorizar la cuenta y seleccionar el repositorio `Themandys/carniceria`, rama `main`.
 3. Configuración: versión de Node **20**, comando de compilación `npm install`, archivo de entrada `server.js`, comando de inicio `npm start`.
-4. (Opcional) Variable de entorno `SESSION_SECRET` con una cadena larga aleatoria.
+4. Variables de entorno: **`ADMIN_USER`** y **`ADMIN_PASSWORD`** (credenciales reales del panel, no se guardan en el repositorio) y, opcional, `SESSION_SECRET` con una cadena larga aleatoria.
 5. Asignar el dominio (por ejemplo `carniceriacarmelita.com`, o el subdominio temporal que da Hostinger) y desplegar.
 6. Verificar: `https://<dominio>/` (lobby) y `https://<dominio>/admin` (panel).
 

@@ -17,7 +17,7 @@ Sitio web integral diseñado y desarrollado para **Carnicería Carmelita**, orie
 - **🧑‍🍳 Asesor Virtual "Don Carmelo":** Chatbot integrado para resolver dudas sobre cortes, recetas, precios y ubicaciones.
 
 ### 🔐 Panel de Administración (`/admin`)
-- **Autenticación de Administrador:** Acceso protegido (`admin` / `carmelita2026`, personalizable).
+- **Autenticación de Administrador:** Acceso protegido por usuario y contraseña. En el sitio publicado la contraseña se define con las variables de entorno `ADMIN_USER` y `ADMIN_PASSWORD` del hosting.
 - **Dashboard con Analítica (`Chart.js`):** KPIs financieros, gráficas de stock vs. mínimo ideal y alertas de faltantes.
 - **Punto de Venta (Registrar Ventas):** Captura rápida en mostrador descontando stock de carne y especias automáticamente.
 - **Módulo de Compras:** Registro de entradas de canales, piezas y especias sumando existencias al inventario.

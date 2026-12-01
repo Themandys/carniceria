@@ -262,11 +262,14 @@ app.get('/api/bootstrap', (req, res) => {
 app.post('/api/auth/login', (req, res) => {
   const db = loadDB();
   const { username, password } = req.body || {};
-  const validUser = db.settings?.adminAuth?.username || 'admin';
-  const storedPass = db.settings?.adminAuth?.passwordHash || 'carmelita2026';
+  // En producción, ADMIN_USER / ADMIN_PASSWORD (variables de entorno del hosting) tienen prioridad:
+  // así la contraseña real nunca está en el repositorio y sobrevive a cada redespliegue.
+  const envPass = process.env.ADMIN_PASSWORD;
+  const validUser = process.env.ADMIN_USER || db.settings?.adminAuth?.username || 'admin';
+  const storedPass = envPass || db.settings?.adminAuth?.passwordHash || 'carmelita2026';
 
   if (username === validUser && verifyPassword(password || '', storedPass)) {
-    if (!String(storedPass).startsWith('scrypt$')) {
+    if (!envPass && !String(storedPass).startsWith('scrypt$')) {
       db.settings.adminAuth = { username: validUser, passwordHash: hashPassword(password) };
       saveDB(db);
     }

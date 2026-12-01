@@ -102,9 +102,15 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 2. Subir **el contenido de la carpeta `public/`** (no la carpeta en sí).
 3. El sitio funciona completo, pero los datos del panel se guardan en el navegador de quien lo usa (respaldo `localStorage`), y el botón de Mercado Pago usa el modo demostración porque no hay servidor que guarde el Access Token.
 
-### 5.3 URL pública
-- Sitio: **https://carniceriacarmelita.com** *(actualizar con la URL final)*
-- Panel administrativo: **https://carniceriacarmelita.com/admin**
+### 5.3 Publicación realizada
+Se usó la **Opción A** (plan Unlimited de Hostinger, *Web Apps → Node.js*): importación desde la URL pública del repositorio, preajuste **Express**, Node **18.x**, gestor `npm`, archivo de entrada `server.js`, subdominio gratuito `carniceriacarmelita`. Hostinger clonó el repo, ejecutó `npm install` y arrancó el servidor en ~2 segundos.
+
+**Verificación posterior:** el lobby carga con imágenes y mapa de OpenStreetMap, `/admin` muestra el login y `GET /api/admin/state` sin sesión responde `401`.
+
+### 5.4 URL pública
+- Sitio: **https://carniceriacarmelita.quionda.xyz**
+- Panel administrativo: **https://carniceriacarmelita.quionda.xyz/admin**
+- Para actualizar el sitio: hacer `git push` a `main` y pulsar *Volver a implementar* en hPanel.
 
 ---
 

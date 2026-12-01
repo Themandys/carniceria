@@ -78,6 +78,7 @@ Pagina/
 ## 🌐 Publicación
 
 - **Repositorio:** https://github.com/Themandys/carniceria
-- **Hosting:** Hostinger (`carniceriacarmelita`). Pasos completos en [DOCUMENTACION_PROYECTO.md](DOCUMENTACION_PROYECTO.md#5-proceso-de-publicación-en-internet).
+- **Sitio publicado:** https://carniceriacarmelita.quionda.xyz (panel: `/admin`)
+- **Hosting:** Hostinger, Web App Node.js. Pasos completos en [DOCUMENTACION_PROYECTO.md](DOCUMENTACION_PROYECTO.md#5-proceso-de-publicación-en-internet).
 
 > Cambia la contraseña inicial del panel en **Personalizar Sitio → Seguridad** y registra las cuentas bancarias reales antes de recibir pedidos.

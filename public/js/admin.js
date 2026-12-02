@@ -393,7 +393,14 @@ document.addEventListener('DOMContentLoaded', () => {
           <tr>
             <td><strong>${p.name}</strong><br/><small class="muted">${p.category}</small></td>
             <td>${p.anatomyZone}</td>
-            <td>${mxn(p.pricePerKg)}</td>
+            <td class="price-cell">
+              <div class="price-edit">
+                <span class="price-prefix">$</span>
+                <input type="number" min="0" step="0.5" class="price-input" data-id="${p.id}" value="${Number(p.pricePerKg)}" aria-label="Precio por kilo de ${p.name}" />
+                <button type="button" class="btn btn-primary btn-sm save-price-btn" data-id="${p.id}" title="Guardar precio">💾</button>
+              </div>
+              <small class="muted price-hint" data-hint="${p.id}">${mxn(p.pricePerKg / 10)} por 100 g · ${mxn(p.pricePerKg * (p.avgPieceWeightKg || 0.25))} por ${p.pieceLabel || 'pieza'}</small>
+            </td>
             <td><strong>${p.stockKg} kg</strong></td>
             <td>${p.minStockKg} kg</td>
             <td>${badge}</td>
@@ -463,7 +470,66 @@ document.addEventListener('DOMContentLoaded', () => {
     reader.readAsDataURL(file);
   });
 
+  // ---- Ajuste rápido de precios ----
+  async function savePrice(id, value) {
+    const price = Number(value);
+    if (!Number.isFinite(price) || price <= 0) {
+      toast('⚠️ Escribe un precio válido mayor a 0');
+      return false;
+    }
+    await window.StoreService.saveProduct({ pricePerKg: Number(price.toFixed(2)) }, id);
+    return true;
+  }
+
+  document.getElementById('stockProductsBody')?.addEventListener('input', (e) => {
+    const input = e.target.closest('.price-input');
+    if (!input) return;
+    const p = adm.db.products.find((x) => x.id === input.dataset.id);
+    const hint = document.querySelector(`[data-hint="${input.dataset.id}"]`);
+    const v = Number(input.value) || 0;
+    if (p && hint) hint.textContent = `${mxn(v / 10)} por 100 g · ${mxn(v * (p.avgPieceWeightKg || 0.25))} por ${p.pieceLabel || 'pieza'}`;
+    input.classList.toggle('price-dirty', p && v !== Number(p.pricePerKg));
+  });
+
+  document.getElementById('stockProductsBody')?.addEventListener('keydown', async (e) => {
+    const input = e.target.closest('.price-input');
+    if (input && e.key === 'Enter') {
+      e.preventDefault();
+      if (await savePrice(input.dataset.id, input.value)) {
+        toast('💲 Precio actualizado en la tienda');
+        await refreshAdminData();
+      }
+    }
+  });
+
+  document.getElementById('bulkPriceBtn')?.addEventListener('click', async () => {
+    const pct = Number(document.getElementById('bulkPricePct').value);
+    if (!Number.isFinite(pct) || pct === 0 || pct < -90 || pct > 300) {
+      toast('⚠️ Escribe un porcentaje entre -90 y 300 (ej. 5 o -10)');
+      return;
+    }
+    const list = adm.db.products || [];
+    if (!confirm(`¿Ajustar el precio de ${list.length} piezas en ${pct > 0 ? '+' : ''}${pct}%?`)) return;
+    for (const p of list) {
+      const next = Math.round(Number(p.pricePerKg) * (1 + pct / 100) * 2) / 2; // redondeo a 50 centavos
+      await window.StoreService.saveProduct({ pricePerKg: next }, p.id);
+    }
+    document.getElementById('bulkPricePct').value = '';
+    toast(`💲 Precios ajustados ${pct > 0 ? '+' : ''}${pct}%`);
+    await refreshAdminData();
+  });
+
   document.getElementById('stockProductsBody')?.addEventListener('click', async (e) => {
+    const saveBtn = e.target.closest('.save-price-btn');
+    if (saveBtn) {
+      const input = document.querySelector(`.price-input[data-id="${saveBtn.dataset.id}"]`);
+      if (input && await savePrice(saveBtn.dataset.id, input.value)) {
+        toast('💲 Precio actualizado en la tienda');
+        await refreshAdminData();
+      }
+      return;
+    }
+
     const editBtn = e.target.closest('.edit-prod-btn');
     if (editBtn) {
       const p = adm.db.products.find((x) => x.id === editBtn.dataset.id);

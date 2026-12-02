@@ -9,7 +9,7 @@
   <!-- Leaflet Maps CSS -->
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 
-  <link rel="stylesheet" href="css/admin.css?v=20261202" />
+  <link rel="stylesheet" href="css/admin.css?v=20261202b" />
 </head>
 <body>
   <!-- PANTALLA DE LOGIN CRYSTAL -->
@@ -260,6 +260,18 @@
               </div>
             </div>
 
+            <div class="price-toolbar">
+              <div>
+                <strong>💲 Ajusta tus precios</strong>
+                <small class="muted">Cambia el precio por kilo en la tabla y pulsa 💾 o Enter. Se actualiza al instante en la tienda.</small>
+              </div>
+              <div class="price-bulk">
+                <label for="bulkPricePct" class="muted">Subir/bajar todos</label>
+                <input type="number" id="bulkPricePct" step="1" placeholder="%" />
+                <button type="button" class="btn btn-ghost btn-sm" id="bulkPriceBtn">Aplicar %</button>
+              </div>
+            </div>
+
             <div class="stock-filter-bar">
               <button class="filter-chip active" data-sfilter="all">Todas las Piezas</button>
               <button class="filter-chip" data-sfilter="low">⚠️ Faltantes / Bajo Stock</button>
@@ -272,7 +284,7 @@
                   <tr>
                     <th>Pieza / Corte</th>
                     <th>Zona Puerquito</th>
-                    <th>Precio / kg</th>
+                    <th>Precio / kg (editable)</th>
                     <th>Existencia Actual</th>
                     <th>Mínimo Ideal</th>
                     <th>Estado</th>
@@ -781,6 +793,6 @@
   <script src="vendor/chart.umd.min.js"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="js/store-service.js?v=20261202"></script>
-  <script src="js/admin.js?v=20261202"></script>
+  <script src="js/admin.js?v=20261202b"></script>
 </body>
 </html>

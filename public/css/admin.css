@@ -653,3 +653,28 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Ajuste rápido de precios */
+.price-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.9rem;
+  border-radius: 12px;
+  background: rgba(232, 69, 44, 0.1);
+  border: 1px solid rgba(232, 69, 44, 0.35);
+}
+.price-toolbar small { display: block; }
+.price-bulk { display: flex; align-items: center; gap: 0.5rem; }
+.price-bulk input { width: 80px; }
+.price-edit { display: flex; align-items: center; gap: 0.35rem; }
+.price-prefix { font-weight: 700; opacity: 0.8; }
+.price-input { width: 92px; padding: 0.4rem 0.5rem; font-weight: 700; }
+.price-input.price-dirty { border-color: #ff8a6b; box-shadow: 0 0 0 2px rgba(255, 138, 107, 0.25); }
+.price-hint { display: block; margin-top: 0.25rem; font-size: 0.72rem; white-space: nowrap; }
+.price-input, .price-bulk input { background: rgba(0,0,0,0.35); color: #fff3e6; border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 0.4rem 0.5rem; font: inherit; font-weight: 700; }
+.price-input:focus, .price-bulk input:focus { outline: none; border-color: #e8452c; }

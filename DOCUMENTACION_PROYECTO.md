@@ -96,6 +96,7 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 | P-10 | Panel completo (automatizado) | Script Playwright: venta POS, compra, alta de producto, nueva sucursal con clic en el mapa, llave pública de Mercado Pago, calculadora | Todos los registros aparecen en sus tablas y en el lobby público, sin errores de JavaScript en consola. |
 | P-11 | Login sin datos prellenados | Abrir `/admin` en una ventana nueva | Los campos de usuario y contraseña aparecen vacíos y no se muestra ninguna contraseña en la página. |
 | P-12 | Cambio de contraseña | Contraseña actual incorrecta, confirmación distinta y cambio correcto; luego reiniciar el servidor | Los dos primeros casos muestran error; el cambio correcto funciona, la contraseña anterior y los tokens anteriores dejan de servir (`401`) y la nueva sigue funcionando tras el reinicio. |
+| P-13 | Ajuste de precios | Cambiar el precio por kilo en la tabla de Stock (botón 💾 y tecla Enter) y aplicar +10% a todas las piezas | El precio cambia en la tienda pública al instante; la tabla muestra el equivalente por 100 g y por pieza. |
 | P-07 | Diseño Responsivo | Inspección en resoluciones móvil (`375px`), tableta (`768px`) y escritorio (`1440px`) | Menú adaptable, rejillas responsivas sin desbordamiento horizontal y drawer táctil funcional. |
 
 ---

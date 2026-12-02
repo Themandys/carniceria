@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panel Administrativo | Carnicería Carmelita</title>
-  <link rel="stylesheet" href="css/fonts.css?v=20261202" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261202d" />
 
   <!-- Leaflet Maps CSS -->
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 
-  <link rel="stylesheet" href="css/admin.css?v=20261202c" />
+  <link rel="stylesheet" href="css/admin.css?v=20261202d" />
 </head>
 <body>
   <!-- PANTALLA DE LOGIN CRYSTAL -->
@@ -276,6 +276,9 @@
               <button class="filter-chip active" data-sfilter="all">Todas las Piezas</button>
               <button class="filter-chip" data-sfilter="low">⚠️ Faltantes / Bajo Stock</button>
               <button class="filter-chip" data-sfilter="ok">✅ Stock Suficiente</button>
+              <input type="search" id="stockSearch" class="stock-search" placeholder="🔎 Buscar pieza..." />
+              <select id="stockCategory" class="stock-search"><option value="">Todas las categorías</option></select>
+              <span class="muted" id="stockCount"></span>
             </div>
 
             <div class="table-wrap">
@@ -615,11 +618,14 @@
           </div>
           <div class="field">
             <label for="pfCategory">Categoría</label>
-            <select id="pfCategory">
-              <option value="Cerdo Fresco">Cerdo Fresco</option>
-              <option value="Especialidades y Adobados">Especialidades y Adobados</option>
-              <option value="Res y Otros">Res y Otros</option>
-            </select>
+            <input type="text" id="pfCategory" list="pfCategoryList" value="Cerdo Fresco" placeholder="Elige o escribe una nueva" />
+            <datalist id="pfCategoryList">
+              <option value="Cerdo Fresco"></option>
+              <option value="Carnitas"></option>
+              <option value="Extras de Carnitas"></option>
+              <option value="Especialidades y Adobados"></option>
+              <option value="Res y Otros"></option>
+            </datalist>
           </div>
         </div>
 
@@ -635,6 +641,7 @@
               <option value="chamorro">8. Chamorro y Manitas</option>
               <option value="cabeza">1. Cabeza y Cachete</option>
               <option value="papada">2. Papada y Embutidos</option>
+              <option value="varias">Varias partes (Carnitas, surtido, extras)</option>
             </select>
           </div>
           <div class="field">
@@ -662,6 +669,19 @@
           <div class="field">
             <label for="pfPieceLabel">Nombre unidad pieza</label>
             <input type="text" id="pfPieceLabel" value="pieza (~250g)" />
+          </div>
+          <div class="field">
+            <label for="pfSaleUnit">Se vende por</label>
+            <select id="pfSaleUnit">
+              <option value="ambos">Kilo/gramos y pieza</option>
+              <option value="kg">Solo kilo/gramos</option>
+              <option value="pieza">Solo pieza / orden</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pfPricePiece">Precio por pieza ($)</label>
+            <input type="number" id="pfPricePiece" step="0.5" min="0" value="0" />
+            <small class="muted">Déjalo en 0 para calcularlo con el peso × precio/kg.</small>
           </div>
           <div class="field">
             <label for="pfStock">Stock Actual (kg)</label>
@@ -793,7 +813,7 @@
   <!-- Librerías -->
   <script src="vendor/chart.umd.min.js"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/store-service.js?v=20261202c"></script>
-  <script src="js/admin.js?v=20261202c"></script>
+  <script src="js/store-service.js?v=20261202d"></script>
+  <script src="js/admin.js?v=20261202d"></script>
 </body>
 </html>

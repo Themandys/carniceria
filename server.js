@@ -28,6 +28,172 @@ function resolveDbPath() {
 const DB_PATH = resolveDbPath();
 console.log('Base de datos:', DB_PATH);
 
+// Productos de carnitas agregados una sola vez a los datos existentes (versión 2 del catálogo)
+const CARNITAS_SEED = [
+  {
+    "id": "prod-carnitas-maciza",
+    "name": "Carnitas de Maciza",
+    "category": "Carnitas",
+    "anatomyZone": "pierna",
+    "pricePerKg": 260,
+    "pricePerPiece": 0,
+    "saleUnit": "kg",
+    "avgPieceWeightKg": 0.25,
+    "pieceLabel": "porción (~250g)",
+    "stockKg": 8,
+    "minStockKg": 4,
+    "costPerKg": 170,
+    "image": "assets/img/especialidades-oaxaca.jpg",
+    "badge": "Carnitas",
+    "shortDesc": "Carne maciza de pierna cocida lentamente en su propia manteca, suave y jugosa.",
+    "howToAsk": "Pídela por kilo o medio kilo; dinos si la quieres picada para tacos.",
+    "cutOptions": [
+      "Entera",
+      "Picada para tacos",
+      "Deshebrada"
+    ],
+    "spicesUsed": [],
+    "active": true
+  },
+  {
+    "id": "prod-carnitas-surtida",
+    "name": "Carnitas Surtidas",
+    "category": "Carnitas",
+    "anatomyZone": "varias",
+    "pricePerKg": 240,
+    "pricePerPiece": 0,
+    "saleUnit": "kg",
+    "avgPieceWeightKg": 0.25,
+    "pieceLabel": "porción (~250g)",
+    "stockKg": 10,
+    "minStockKg": 5,
+    "costPerKg": 155,
+    "image": "assets/img/especialidades-oaxaca.jpg",
+    "badge": "Carnitas",
+    "shortDesc": "Mezcla de maciza, costilla, cuerito y buche: el surtido tradicional.",
+    "howToAsk": "Pídelas 'surtidas' y dinos si quieres más maciza o más cuerito.",
+    "cutOptions": [
+      "Surtido de la casa",
+      "Más maciza",
+      "Más cuerito"
+    ],
+    "spicesUsed": [],
+    "active": true
+  },
+  {
+    "id": "prod-carnitas-costilla",
+    "name": "Costilla de Carnitas",
+    "category": "Carnitas",
+    "anatomyZone": "costillar",
+    "pricePerKg": 250,
+    "pricePerPiece": 0,
+    "saleUnit": "kg",
+    "avgPieceWeightKg": 0.25,
+    "pieceLabel": "porción (~250g)",
+    "stockKg": 6,
+    "minStockKg": 3,
+    "costPerKg": 165,
+    "image": "assets/img/costillas-especias.jpg",
+    "badge": "Carnitas",
+    "shortDesc": "Costilla dorada en cazo, con hueso y mucho sabor.",
+    "howToAsk": "Pídela por kilo; ideal para acompañar con tortillas y salsa verde.",
+    "cutOptions": [
+      "En trozos",
+      "Entera"
+    ],
+    "spicesUsed": [],
+    "active": true
+  },
+  {
+    "id": "prod-carnitas-cuerito",
+    "name": "Cuerito de Carnitas",
+    "category": "Carnitas",
+    "anatomyZone": "panceta",
+    "pricePerKg": 200,
+    "pricePerPiece": 0,
+    "saleUnit": "kg",
+    "avgPieceWeightKg": 0.25,
+    "pieceLabel": "porción (~250g)",
+    "stockKg": 4,
+    "minStockKg": 2,
+    "costPerKg": 120,
+    "image": "assets/img/especialidades-oaxaca.jpg",
+    "badge": "Extra de carnitas",
+    "shortDesc": "Cuerito suave cocido en manteca, perfecto como extra para tus tacos.",
+    "howToAsk": "Agrégalo como extra a tus carnitas, por cuarto o medio kilo.",
+    "cutOptions": [
+      "Picado",
+      "En tiras"
+    ],
+    "spicesUsed": [],
+    "active": true
+  },
+  {
+    "id": "prod-carnitas-buche",
+    "name": "Buche de Carnitas",
+    "category": "Carnitas",
+    "anatomyZone": "varias",
+    "pricePerKg": 220,
+    "pricePerPiece": 0,
+    "saleUnit": "kg",
+    "avgPieceWeightKg": 0.25,
+    "pieceLabel": "porción (~250g)",
+    "stockKg": 3,
+    "minStockKg": 2,
+    "costPerKg": 130,
+    "image": "assets/img/especialidades-oaxaca.jpg",
+    "badge": "Extra de carnitas",
+    "shortDesc": "Buche bien cocido y suave, el extra favorito de los conocedores.",
+    "howToAsk": "Pídelo picado para tacos o mezclado con tu surtido.",
+    "cutOptions": [
+      "Picado",
+      "Entero"
+    ],
+    "spicesUsed": [],
+    "active": true
+  },
+  {
+    "id": "prod-carnitas-orden",
+    "name": "Orden de Carnitas (con tortillas y salsa)",
+    "category": "Carnitas",
+    "anatomyZone": "varias",
+    "pricePerKg": 240,
+    "pricePerPiece": 95,
+    "saleUnit": "pieza",
+    "avgPieceWeightKg": 0.25,
+    "pieceLabel": "orden",
+    "stockKg": 10,
+    "minStockKg": 3,
+    "costPerKg": 150,
+    "image": "assets/img/especialidades-oaxaca.jpg",
+    "badge": "Precio por orden",
+    "shortDesc": "Un cuarto de carnitas surtidas con tortillas, cebolla, cilantro y salsa.",
+    "howToAsk": "Pide cuántas órdenes quieres; el precio es por orden.",
+    "cutOptions": [
+      "Surtida",
+      "Solo maciza"
+    ],
+    "spicesUsed": [],
+    "active": true
+  }
+];
+(function addCarnitasOnce() {
+  try {
+    const db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
+    db.settings = db.settings || {};
+    if ((db.settings.catalogVersion || 1) < 2) {
+      const ids = new Set((db.products || []).map((p) => p.id));
+      const toAdd = CARNITAS_SEED.filter((p) => !ids.has(p.id));
+      db.products = [...(db.products || []), ...toAdd];
+      db.settings.catalogVersion = 2;
+      fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), 'utf8');
+      console.log(`Carnitas agregadas al catálogo: ${toAdd.length}`);
+    }
+  } catch (err) {
+    console.warn('No se pudo agregar carnitas:', err.message);
+  }
+})();
+
 // Limpieza única (2 dic 2026): borrar los pedidos de prueba guardados en el servidor
 const ORDERS_RESET_VERSION = 1;
 (function cleanDemoOrdersOnce() {
@@ -293,6 +459,32 @@ function computeRestockPlan(db, multiplier = 1.0) {
 }
 
 
+// Vista pública de un producto: nunca muestra kilos restantes, costos ni especias.
+// stockStatus: 'out' (agotado), 'low' (pocos kilos) u 'ok' (sin aviso).
+function stockStatusOf(p) {
+  const kg = Number(p.stockKg || 0);
+  if (kg <= 0.05) return 'out';
+  if (kg < Number(p.minStockKg || 0)) return 'low';
+  return 'ok';
+}
+
+function publicProduct(p) {
+  const { stockKg, minStockKg, costPerKg, spicesUsed, ...rest } = p;
+  return { ...rest, stockStatus: stockStatusOf(p) };
+}
+
+// Precio de una línea: por pieza si el producto tiene precio propio por pieza, si no por kilo
+function linePrice(prod, unitMode, quantity, weightKg) {
+  const ppp = Number(prod.pricePerPiece || 0);
+  if (unitMode === 'piezas' && ppp > 0) return Number((Number(quantity || 0) * ppp).toFixed(2));
+  return Number((Number(weightKg || 0) * Number(prod.pricePerKg || 0)).toFixed(2));
+}
+
+const PRODUCT_NUMBER_FIELDS = ['pricePerKg', 'pricePerPiece', 'avgPieceWeightKg', 'stockKg', 'minStockKg', 'costPerKg'];
+function cleanSaleUnit(v) {
+  return ['kg', 'pieza', 'ambos'].includes(v) ? v : 'ambos';
+}
+
 // Public Bootstrap Endpoint
 app.get('/api/bootstrap', (req, res) => {
   const db = loadDB();
@@ -300,9 +492,8 @@ app.get('/api/bootstrap', (req, res) => {
     settings: sanitizePublicSettings(db.settings),
     bankAccounts: (db.bankAccounts || []).filter((b) => b.active),
     branches: (db.branches || []).filter((b) => b.active !== false),
-    products: (db.products || []).filter((p) => p.active !== false),
-    recipes: db.recipes || [],
-    spices: db.spices || []
+    products: (db.products || []).filter((p) => p.active !== false).map(publicProduct),
+    recipes: db.recipes || []
   });
 });
 
@@ -407,6 +598,8 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
     category: body.category || 'Cerdo Fresco',
     anatomyZone: body.anatomyZone || 'lomo',
     pricePerKg: Number(body.pricePerKg || 140),
+    pricePerPiece: Number(body.pricePerPiece || 0),
+    saleUnit: cleanSaleUnit(body.saleUnit),
     avgPieceWeightKg: Number(body.avgPieceWeightKg || 0.25),
     pieceLabel: body.pieceLabel || 'pieza (~250g)',
     stockKg: Number(body.stockKg || 0),
@@ -440,7 +633,9 @@ app.put('/api/admin/products/:id', requireAdmin, (req, res) => {
     avgPieceWeightKg: b.avgPieceWeightKg !== undefined ? Number(b.avgPieceWeightKg) : db.products[idx].avgPieceWeightKg,
     stockKg: b.stockKg !== undefined ? Number(b.stockKg) : db.products[idx].stockKg,
     minStockKg: b.minStockKg !== undefined ? Number(b.minStockKg) : db.products[idx].minStockKg,
-    costPerKg: b.costPerKg !== undefined ? Number(b.costPerKg) : db.products[idx].costPerKg
+    costPerKg: b.costPerKg !== undefined ? Number(b.costPerKg) : db.products[idx].costPerKg,
+    pricePerPiece: b.pricePerPiece !== undefined ? Number(b.pricePerPiece || 0) : Number(db.products[idx].pricePerPiece || 0),
+    saleUnit: b.saleUnit !== undefined ? cleanSaleUnit(b.saleUnit) : (db.products[idx].saleUnit || 'ambos')
   };
   saveDB(db);
   res.json({ ok: true, product: db.products[idx] });
@@ -497,7 +692,7 @@ app.delete('/api/admin/spices/:id', requireAdmin, (req, res) => {
 // Register Counter Sale (POS)
 app.post('/api/admin/sales', requireAdmin, (req, res) => {
   const db = loadDB();
-  const { productId, weightKg, paymentMethod, note } = req.body || {};
+  const { productId, weightKg, paymentMethod, note, unitMode, quantity } = req.body || {};
   const product = db.products.find((p) => p.id === productId);
   if (!product) return res.status(404).json({ error: 'Pieza no encontrada' });
 
@@ -524,7 +719,7 @@ app.post('/api/admin/sales', requireAdmin, (req, res) => {
     productId: product.id,
     productName: product.name,
     weightKg: kg,
-    total: Number((kg * product.pricePerKg).toFixed(2)),
+    total: linePrice(product, unitMode, quantity, kg),
     paymentMethod: paymentMethod || 'Efectivo',
     note: note || 'Venta en mostrador'
   };
@@ -593,7 +788,7 @@ app.post('/api/orders', (req, res) => {
     const weightKg = Number(Number(item.weightKg || 0).toFixed(3));
     if (weightKg <= 0) continue;
 
-    const lineSubtotal = Number((weightKg * prod.pricePerKg).toFixed(2));
+    const lineSubtotal = linePrice(prod, item.unitMode, item.quantityInput, weightKg);
     itemsSubtotal += lineSubtotal;
 
     // Reserve / deduct from available stock
@@ -606,6 +801,7 @@ app.post('/api/orders', (req, res) => {
       quantityInput: item.quantityInput || weightKg,
       weightKg,
       pricePerKg: prod.pricePerKg,
+      pricePerPiece: Number(prod.pricePerPiece || 0),
       subtotal: lineSubtotal,
       cutOption: item.cutOption || 'Corte estándar'
     });

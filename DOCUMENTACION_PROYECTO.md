@@ -58,6 +58,15 @@ Rediseño inspirado en marcas que destacan por una tipografía propia, un color 
 
 ---
 
+## 2.4 Catálogo organizado
+
+- Cada pieza tiene **categoría** (Cerdo Fresco, Carnitas, Extras de Carnitas, Especialidades y Adobados, Res y Otros o una nueva escrita por el administrador) y **parte del puerquito** (8 regiones o *Varias partes* para carnitas y surtidos).
+- Cada pieza define **cómo se vende** (kilo/gramos, pieza/orden o ambos) y un **precio por pieza** propio; si queda en 0 se calcula con peso × precio por kilo.
+- El inventario de **especias** y los kilos exactos solo se ven en `/admin`. El cliente únicamente ve *Pocos kilos* o *Agotado hoy*.
+- La tienda pagina el catálogo de 12 en 12 y el admin tiene buscador, por lo que se pueden manejar más de 100 piezas.
+
+---
+
 ## 3. Especificación del Uso de Inteligencia Artificial y Comprensión Técnica
 
 De acuerdo con los lineamientos de evaluación del proyecto:
@@ -98,6 +107,9 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 | P-12 | Cambio de contraseña | Contraseña actual incorrecta, confirmación distinta y cambio correcto; luego reiniciar el servidor | Los dos primeros casos muestran error; el cambio correcto funciona, la contraseña anterior y los tokens anteriores dejan de servir (`401`) y la nueva sigue funcionando tras el reinicio. |
 | P-13 | Ajuste de precios | Cambiar el precio por kilo en la tabla de Stock (botón 💾 y tecla Enter) y aplicar +10% a todas las piezas | El precio cambia en la tienda pública al instante; la tabla muestra el equivalente por 100 g y por pieza. |
 | P-14 | Cancelar y eliminar pedidos | Crear 3 pedidos, cancelar uno, eliminar otro y usar *Borrar todos* | Cancelar marca el pedido y regresa los kilos al inventario; eliminar lo quita de la lista; el stock final vuelve al valor inicial. |
+| P-15 | Precio por pieza distinto | Crear *Orden de Carnitas* con *Se vende por: Solo pieza* y precio $95; vender 3 órdenes en mostrador y pedir 2 en la tienda | El total usa el precio fijo por pieza ($285 en mostrador), no el peso × precio/kg. |
+| P-16 | Inventario privado | Consultar `/api/bootstrap` desde la tienda | No se envían kilos, mínimos, costos ni especias; cada pieza trae solo `stockStatus` (ok / low / out). La tienda muestra *Pocos kilos* o *Agotado hoy* y nada cuando hay suficiente. |
+| P-17 | Catálogo grande (100+ piezas) | Agregar 100 piezas por la API y abrir tienda y admin | La tienda muestra 12 piezas con botón *Ver más cortes*, filtros por categoría y parte del puerquito; el admin filtra con buscador y categoría (116 piezas sin errores). |
 | P-07 | Diseño Responsivo | Inspección en resoluciones móvil (`375px`), tableta (`768px`) y escritorio (`1440px`) | Menú adaptable, rejillas responsivas sin desbordamiento horizontal y drawer táctil funcional. |
 
 ---

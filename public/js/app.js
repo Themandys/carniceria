@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     products: [],
     recipes: [],
     spices: [],
+    pageSize: 12,
+    activeZone: 'all',
     branches: [],
     bankAccounts: [],
     activeCategory: 'all',
@@ -51,12 +53,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Initialize default unit selection per product
     state.products.forEach((p) => {
       state.cardUnitState[p.id] = {
-        mode: 'kg',
-        val: 1,
+        mode: defaultMode(p),
+        val: defaultMode(p) === 'piezas' ? 1 : 1,
         cutOption: (p.cutOptions && p.cutOptions[0]) || 'Corte estándar'
       };
     });
 
+    renderCategoryPills();
     applySettingsToDOM();
     renderProducts();
     initPigAnatomy();
@@ -115,6 +118,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
+  // ---- Disponibilidad y precios ----
+  const isOut = (p) => (p.stockStatus ? p.stockStatus === 'out' : Number(p.stockKg) <= 0.05);
+  const isLow = (p) => (p.stockStatus ? p.stockStatus === 'low' : Number(p.stockKg) < Number(p.minStockKg));
+  const saleUnitOf = (p) => p.saleUnit || 'ambos';
+  const allowedModes = (p) => (saleUnitOf(p) === 'kg' ? ['gramos', 'kg'] : saleUnitOf(p) === 'pieza' ? ['piezas'] : ['gramos', 'kg', 'piezas']);
+  const defaultMode = (p) => (saleUnitOf(p) === 'pieza' ? 'piezas' : 'kg');
+
+  // Precio de una línea: usa el precio propio por pieza si existe; si no, peso × precio por kilo
+  function linePrice(p, mode, qty, weightKg) {
+    const ppp = Number(p.pricePerPiece || 0);
+    if (mode === 'piezas' && ppp > 0) return Number(qty || 0) * ppp;
+    return Number(weightKg || 0) * Number(p.pricePerKg || 0);
+  }
+
   // Convert grams / kilos / pieces into exact weightKg
   function computeWeightKg(prod, unitState) {
     const v = Math.max(0, Number(unitState.val || 0));
@@ -128,13 +145,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!grid) return;
 
     const filtered = state.products.filter((p) => {
-      if (state.activeCategory === 'available' && p.stockKg <= 0) return false;
+      if (state.activeCategory === 'available' && isOut(p)) return false;
+      if (state.activeZone && state.activeZone !== 'all' && p.anatomyZone !== state.activeZone) return false;
       if (state.activeCategory !== 'all' && state.activeCategory !== 'available' && p.category !== state.activeCategory) {
         return false;
       }
       if (state.searchQuery) {
         const q = state.searchQuery.toLowerCase();
-        const hay = `${p.name} ${p.shortDesc} ${p.howToAsk} ${p.category}`.toLowerCase();
+        const hay = `${p.name} ${p.shortDesc} ${p.howToAsk} ${p.category} ${p.badge || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -147,16 +165,27 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    grid.innerHTML = filtered.map((p) => {
-      const u = state.cardUnitState[p.id] || { mode: 'kg', val: 1, cutOption: p.cutOptions?.[0] || 'Estándar' };
-      const weightKg = computeWeightKg(p, u);
-      const calcPrice = weightKg * p.pricePerKg;
-      const outOfStock = p.stockKg <= 0.05;
-      const lowStock = !outOfStock && p.stockKg <= p.minStockKg * 0.6;
+    const visible = filtered.slice(0, state.pageSize);
+    const moreBox = document.getElementById('catalogMore');
+    if (moreBox) {
+      const rest = filtered.length - visible.length;
+      moreBox.innerHTML = rest > 0
+        ? `<button type="button" class="btn btn-crystal" id="loadMoreBtn">Ver más cortes (${rest} más)</button>`
+        : `<small class="muted">Mostrando ${filtered.length} de ${state.products.length} productos</small>`;
+    }
 
-      let stockBadge = `<span class="stock-pill stock-ok">Disponible: ${p.stockKg} kg</span>`;
+    grid.innerHTML = visible.map((p) => {
+      const u = state.cardUnitState[p.id] || { mode: defaultMode(p), val: 1, cutOption: p.cutOptions?.[0] || 'Estándar' };
+      if (!allowedModes(p).includes(u.mode)) u.mode = defaultMode(p);
+      const weightKg = computeWeightKg(p, u);
+      const calcPrice = linePrice(p, u.mode, u.val, weightKg);
+      const outOfStock = isOut(p);
+      const lowStock = !outOfStock && isLow(p);
+
+      // Al cliente solo se le avisa cuando quedan pocos kilos o se agotó; nunca se muestran kilos
+      let stockBadge = '';
       if (outOfStock) stockBadge = `<span class="stock-pill stock-out">Agotado hoy</span>`;
-      else if (lowStock) stockBadge = `<span class="stock-pill stock-low">¡Últimos ${p.stockKg} kg!</span>`;
+      else if (lowStock) stockBadge = `<span class="stock-pill stock-low">Pocos kilos</span>`;
 
       let quickChips = '';
       let inputStep = '0.25';
@@ -197,8 +226,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="prod-title-row">
               <h3>${p.name}</h3>
               <div class="prod-price">
-                <strong>${formatMXN(p.pricePerKg)}</strong>
-                <small>por kilo</small>
+                ${saleUnitOf(p) === 'pieza' && Number(p.pricePerPiece) > 0
+                  ? `<strong>${formatMXN(p.pricePerPiece)}</strong><small>por ${p.pieceLabel || 'pieza'}</small>`
+                  : `<strong>${formatMXN(p.pricePerKg)}</strong><small>por kilo</small>
+                     ${saleUnitOf(p) === 'ambos' && Number(p.pricePerPiece) > 0 ? `<small class="piece-price">${formatMXN(p.pricePerPiece)} por ${p.pieceLabel || 'pieza'}</small>` : ''}`}
               </div>
             </div>
             <p class="prod-desc">${p.shortDesc}</p>
@@ -208,9 +239,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <div class="unit-selector-box">
               <div class="unit-tabs">
-                <button type="button" class="unit-tab ${u.mode === 'gramos' ? 'active' : ''}" data-pid="${p.id}" data-mode="gramos">Gramos</button>
-                <button type="button" class="unit-tab ${u.mode === 'kg' ? 'active' : ''}" data-pid="${p.id}" data-mode="kg">Kilos</button>
-                <button type="button" class="unit-tab ${u.mode === 'piezas' ? 'active' : ''}" data-pid="${p.id}" data-mode="piezas">Piezas</button>
+                ${allowedModes(p).map((m) => `<button type="button" class="unit-tab ${u.mode === m ? 'active' : ''}" data-pid="${p.id}" data-mode="${m}">${{ gramos: 'Gramos', kg: 'Kilos', piezas: 'Piezas' }[m]}</button>`).join('')}
               </div>
 
               <div class="qty-Quick-row">${quickChips}</div>
@@ -259,7 +288,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (addBtn) {
       const pid = addBtn.dataset.pid;
       const prod = state.products.find((x) => x.id === pid);
-      if (!prod || prod.stockKg <= 0) return;
+      if (!prod || isOut(prod)) return;
       const u = state.cardUnitState[pid];
       const weightKg = computeWeightKg(prod, u);
       if (weightKg <= 0) return;
@@ -271,6 +300,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         quantityInput: u.val,
         weightKg,
         pricePerKg: prod.pricePerKg,
+        pricePerPiece: Number(prod.pricePerPiece || 0),
         cutOption: u.cutOption
       });
     }
@@ -284,8 +314,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const weightKg = computeWeightKg(prod, state.cardUnitState[pid]);
       const card = e.target.closest('.product-card');
       const btn = card?.querySelector('.add-cart-btn');
-      if (btn && prod.stockKg > 0) {
-        btn.textContent = `🛒 Agregar · ${formatMXN(weightKg * prod.pricePerKg)}`;
+      if (btn && !isOut(prod)) {
+        btn.textContent = `🛒 Agregar · ${formatMXN(linePrice(prod, state.cardUnitState[pid].mode, state.cardUnitState[pid].val, weightKg))}`;
       }
       if (state.cardUnitState[pid].mode === 'piezas') {
         const lbl = card?.querySelector('.qty-unit-lbl');
@@ -301,9 +331,42 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
+  document.getElementById('catalogMore')?.addEventListener('click', (e) => {
+    if (e.target.closest('#loadMoreBtn')) {
+      state.pageSize += 12;
+      renderProducts();
+    }
+  });
+
+  document.getElementById('zoneFilter')?.addEventListener('change', (e) => {
+    state.activeZone = e.target.value;
+    state.pageSize = 12;
+    renderProducts();
+  });
+
+  // Píldoras de categoría generadas desde los productos (Cerdo Fresco, Carnitas, etc.)
+  function renderCategoryPills() {
+    const box = document.getElementById('categoryFilters');
+    if (!box) return;
+    const cats = [...new Set(state.products.map((p) => p.category).filter(Boolean))];
+    box.innerHTML = [
+      `<button class="pill active" data-cat="all">Todos</button>`,
+      ...cats.map((c) => `<button class="pill" data-cat="${c}">${c}</button>`),
+      `<button class="pill" data-cat="available">Disponibles hoy</button>`
+    ].join('');
+    const zf = document.getElementById('zoneFilter');
+    if (zf && window.PigAnatomy) {
+      const zones = window.PigAnatomy.zones;
+      zf.innerHTML = `<option value="all">🐷 Todas las partes del puerquito</option>` +
+        Object.values(zones).map((z) => `<option value="${z.id}">${z.title}</option>`).join('') +
+        `<option value="varias">Varias partes / Carnitas</option>`;
+    }
+  }
+
   // Search & Category Filters
   document.getElementById('searchInput')?.addEventListener('input', (e) => {
     state.searchQuery = e.target.value.trim();
+    state.pageSize = 12;
     renderProducts();
   });
 
@@ -313,6 +376,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('#categoryFilters .pill').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     state.activeCategory = btn.dataset.cat;
+    state.pageSize = 12;
     renderProducts();
   });
 
@@ -365,10 +429,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="mini-prod-row">
             <div>
               <strong>${mp.name}</strong>
-              <small style="display:block;color:var(--text-muted);">${formatMXN(mp.pricePerKg)}/kg · Stock: ${mp.stockKg} kg</small>
+              <small style="display:block;color:var(--text-muted);">${saleUnitOf(mp) === 'pieza' && Number(mp.pricePerPiece) > 0 ? `${formatMXN(mp.pricePerPiece)} por ${mp.pieceLabel || 'pieza'}` : `${formatMXN(mp.pricePerKg)}/kg`}${isOut(mp) ? ' · Agotado hoy' : isLow(mp) ? ' · Pocos kilos' : ''}</small>
             </div>
-            <button type="button" class="btn btn-primary btn-sm quick-anatomy-add" data-pid="${mp.id}" ${mp.stockKg <= 0 ? 'disabled' : ''}>
-              + 1 kg al carrito
+            <button type="button" class="btn btn-primary btn-sm quick-anatomy-add" data-pid="${mp.id}" ${isOut(mp) ? 'disabled' : ''}>
+              ${saleUnitOf(mp) === 'pieza' ? '+ 1 al carrito' : '+ 1 kg al carrito'}
             </button>
           </div>
         `).join('') : '<small style="color:var(--text-muted);">Consulta disponibilidad directa por WhatsApp para cortes especiales sobre pedido.</small>'}
@@ -391,13 +455,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!btn) return;
     const prod = state.products.find((p) => p.id === btn.dataset.pid);
     if (!prod) return;
+    const byPiece = saleUnitOf(prod) === 'pieza';
     addToCart({
       productId: prod.id,
       name: prod.name,
-      unitMode: 'kg',
+      unitMode: byPiece ? 'piezas' : 'kg',
       quantityInput: 1,
-      weightKg: 1,
+      weightKg: byPiece ? Number(prod.avgPieceWeightKg || 0.25) : 1,
       pricePerKg: prod.pricePerKg,
+      pricePerPiece: Number(prod.pricePerPiece || 0),
       cutOption: prod.cutOptions?.[0] || 'Corte estándar'
     });
   });
@@ -557,10 +623,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       return `<li>🥩 <strong>${kg} kg</strong> de ${prod.name} <small style="color:var(--text-muted);">(${c.cut}) — ${formatMXN(cost)}</small></li>`;
     }).join('');
 
-    const spicesHtml = plan.spices.map((sp) => {
-      const grams = Math.max(5, Math.round(totalKg * sp.gPerKg));
-      return `<li>🌿 <strong>${grams} g</strong> de ${sp.name}</li>`;
-    }).join('');
 
     const box = document.getElementById('calcResultBox');
     if (box) {
@@ -577,8 +639,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         </div>
         <h4 style="margin-bottom:0.45rem;font-size:0.92rem;">Piezas ideales recomendadas:</h4>
         <ul class="calc-list">${cutsHtml}</ul>
-        <h4 style="margin-bottom:0.45rem;font-size:0.92rem;color:#fde68a;">Especias exactas que necesitarás:</h4>
-        <ul class="calc-list">${spicesHtml}</ul>
         <button type="button" class="btn btn-primary btn-block" id="addPackToCartBtn">
           🛒 Agregar este paquete completo al carrito
         </button>
@@ -755,7 +815,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     let subtotal = 0;
     itemsBox.innerHTML = state.cart.map((it) => {
-      const line = it.weightKg * it.pricePerKg;
+      const line = linePrice(it, it.unitMode, it.quantityInput, it.weightKg);
       subtotal += line;
       const unitDesc = it.unitMode === 'gramos'
         ? `${it.quantityInput} g (${it.weightKg} kg)`

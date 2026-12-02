@@ -681,3 +681,7 @@ body {
 
 /* Acciones de pedido */
 .order-actions { display: flex; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Buscador del catálogo */
+.stock-filter-bar { flex-wrap: wrap; align-items: center; }
+.stock-search { min-width: 180px; padding: 0.45rem 0.7rem; }

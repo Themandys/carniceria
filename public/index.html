@@ -7,13 +7,13 @@
   <meta name="description" content="Carnicería Carmelita: cortes frescos de cerdo y especialidades oaxaqueñas por gramos, kilos o piezas. Apartados en sucursal y servicio a domicilio." />
 
   <!-- Tipografías Google Fonts -->
-  <link rel="stylesheet" href="css/fonts.css?v=20261202" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261202d" />
 
   <!-- Leaflet Maps CSS -->
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 
   <!-- Estilos Crystal Glassmorphism -->
-  <link rel="stylesheet" href="css/styles.css?v=20261202" />
+  <link rel="stylesheet" href="css/styles.css?v=20261202d" />
 </head>
 <body>
   <!-- Orbes ambientales para efecto Crystal Glassmorphism -->
@@ -168,16 +168,15 @@
           </div>
         </div>
 
-        <div class="filter-pills" id="categoryFilters">
-          <button class="pill active" data-cat="all">Todos los Cortes</button>
-          <button class="pill" data-cat="Cerdo Fresco">Cerdo Fresco</button>
-          <button class="pill" data-cat="Especialidades y Adobados">Especialidades y Adobados</button>
-          <button class="pill" data-cat="available">En Existencia Hoy</button>
+        <div class="catalog-filters">
+          <div class="filter-pills" id="categoryFilters"></div>
+          <select id="zoneFilter" class="zone-filter" aria-label="Filtrar por parte del puerquito"></select>
         </div>
 
         <div class="products-grid" id="productsGrid">
           <!-- Renderizado dinámico por app.js -->
         </div>
+        <div class="catalog-more" id="catalogMore"></div>
       </div>
     </section>
 
@@ -227,8 +226,8 @@
         <div class="calculator-shell glass-card">
           <div class="calc-left">
             <span class="eyebrow">Herramienta Inteligente</span>
-            <h2>🧮 Calculadora de Carne y Especias</h2>
-            <p>Calcula cuántos kilos de carne y qué cantidad exacta de especias necesitas según tus invitados y el platillo que vas a preparar.</p>
+            <h2>🧮 Calculadora de Carne</h2>
+            <p>Calcula cuántos kilos de carne y qué piezas necesitas según tus invitados y el platillo que vas a preparar.</p>
 
             <form id="portionCalcForm" class="calc-form">
               <div class="form-row-2">
@@ -263,7 +262,7 @@
                 </select>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-block">Calcular Piezas y Especias</button>
+              <button type="submit" class="btn btn-primary btn-block">Calcular Piezas</button>
             </form>
           </div>
 
@@ -492,8 +491,8 @@
 
   <!-- Scripts -->
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/store-service.js?v=20261202c"></script>
-  <script src="js/pig-anatomy.js?v=20261202"></script>
-  <script src="js/app.js?v=20261202"></script>
+  <script src="js/store-service.js?v=20261202d"></script>
+  <script src="js/pig-anatomy.js?v=20261202d"></script>
+  <script src="js/app.js?v=20261202d"></script>
 </body>
 </html>

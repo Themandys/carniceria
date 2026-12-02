@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const adm = {
     db: null,
     stockFilter: 'all',
+    stockSearch: '',
+    stockCategory: '',
     orderFilter: 'all',
     stockChartInstance: null,
     salesChartInstance: null,
@@ -270,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sel = document.getElementById('posProduct');
     if (sel) {
       sel.innerHTML = (adm.db.products || []).map((p) => `
-        <option value="${p.id}">${p.name} — ${mxn(p.pricePerKg)}/kg (Stock: ${p.stockKg} kg)</option>
+        <option value="${p.id}">${p.name} — ${p.saleUnit === 'pieza' ? `${mxn(piecePriceOf(p))}/${p.pieceLabel || 'pieza'}` : `${mxn(p.pricePerKg)}/kg`} (Stock: ${p.stockKg} kg)</option>
       `).join('');
     }
     updatePosPreview();
@@ -294,18 +296,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const prod = (adm.db?.products || []).find((p) => p.id === pid);
     const mode = document.getElementById('posUnitMode')?.value || 'kg';
     const qty = Math.max(0, Number(document.getElementById('posQty')?.value || 0));
-    if (!prod) return { prod: null, kg: 0 };
+    if (!prod) return { prod: null, kg: 0, mode, qty, total: 0 };
     let kg = qty;
     if (mode === 'gramos') kg = qty / 1000;
     else if (mode === 'piezas') kg = qty * (prod.avgPieceWeightKg || 0.25);
-    return { prod, kg: Number(kg.toFixed(3)) };
+    kg = Number(kg.toFixed(3));
+    const total = mode === 'piezas' && Number(prod.pricePerPiece) > 0
+      ? qty * Number(prod.pricePerPiece)
+      : kg * prod.pricePerKg;
+    return { prod, kg, mode, qty, total };
   }
 
   function updatePosPreview() {
-    const { prod, kg } = getPosWeightKg();
+    const { prod, kg, total } = getPosWeightKg();
     const box = document.getElementById('posPreviewTotal');
     if (box && prod) {
-      box.textContent = `Peso equivalente: ${kg} kg · Total a cobrar: ${mxn(kg * prod.pricePerKg)}`;
+      box.textContent = `Peso equivalente: ${kg} kg · Total a cobrar: ${mxn(total)}`;
     }
   }
 
@@ -316,17 +322,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('posSaleForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const { prod, kg } = getPosWeightKg();
+    const { prod, kg, mode, qty } = getPosWeightKg();
     if (!prod || kg <= 0) return;
 
     await window.StoreService.registerSale({
       productId: prod.id,
       weightKg: kg,
+      unitMode: mode,
+      quantity: qty,
       paymentMethod: document.getElementById('posPayMethod').value,
       note: document.getElementById('posNote').value.trim()
     });
     document.getElementById('posNote').value = '';
-    toast(`✅ Venta registrada: ${kg} kg de ${prod.name}`);
+    toast(`✅ Venta registrada: ${mode === 'piezas' ? `${qty} ${prod.pieceLabel || 'pieza'}` : `${kg} kg`} de ${prod.name}`);
     await refreshAdminData();
   });
 
@@ -375,14 +383,48 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 4. STOCK & PRODUCTS / SPICES CRUD
+  const ZONE_LABELS = {
+    cabeza: 'Cabeza', papada: 'Papada', espaldilla: 'Espaldilla', lomo: 'Lomo',
+    costillar: 'Costillar', panceta: 'Panceta', pierna: 'Pierna', chamorro: 'Chamorro', varias: 'Varias / Carnitas'
+  };
+  function piecePriceOf(p) {
+    return Number(p.pricePerPiece) > 0 ? Number(p.pricePerPiece) : Number(p.pricePerKg) * (p.avgPieceWeightKg || 0.25);
+  }
+
+  ['stockSearch', 'stockCategory'].forEach((id) => {
+    document.getElementById(id)?.addEventListener(id === 'stockSearch' ? 'input' : 'change', (e) => {
+      if (id === 'stockSearch') adm.stockSearch = e.target.value;
+      else adm.stockCategory = e.target.value;
+      renderStockTab();
+    });
+  });
+
   function renderStockTab() {
     const pBody = document.getElementById('stockProductsBody');
     if (pBody) {
-      const list = (adm.db.products || []).filter((p) => {
-        if (adm.stockFilter === 'low') return p.stockKg < p.minStockKg;
-        if (adm.stockFilter === 'ok') return p.stockKg >= p.minStockKg;
+      const all = adm.db.products || [];
+      const catSel = document.getElementById('stockCategory');
+      if (catSel) {
+        const cats = [...new Set(all.map((p) => p.category).filter(Boolean))].sort();
+        catSel.innerHTML = '<option value="">Todas las categorías</option>' + cats.map((c) => `<option value="${c}">${c}</option>`).join('');
+        catSel.value = cats.includes(adm.stockCategory) ? adm.stockCategory : '';
+      }
+      const dl = document.getElementById('pfCategoryList');
+      if (dl) {
+        const base = ['Cerdo Fresco', 'Carnitas', 'Extras de Carnitas', 'Especialidades y Adobados', 'Res y Otros'];
+        const cats = [...new Set([...base, ...all.map((p) => p.category).filter(Boolean)])];
+        dl.innerHTML = cats.map((c) => `<option value="${c}"></option>`).join('');
+      }
+      const q = adm.stockSearch.trim().toLowerCase();
+      const list = all.filter((p) => {
+        if (adm.stockFilter === 'low' && !(p.stockKg < p.minStockKg)) return false;
+        if (adm.stockFilter === 'ok' && !(p.stockKg >= p.minStockKg)) return false;
+        if (adm.stockCategory && p.category !== adm.stockCategory) return false;
+        if (q && !`${p.name} ${p.category} ${p.anatomyZone}`.toLowerCase().includes(q)) return false;
         return true;
       });
+      const countEl = document.getElementById('stockCount');
+      if (countEl) countEl.textContent = `${list.length} de ${all.length} piezas`;
 
       pBody.innerHTML = list.map((p) => {
         let badge = `<span class="status-badge st-ok">Suficiente</span>`;
@@ -392,14 +434,14 @@ document.addEventListener('DOMContentLoaded', () => {
         return `
           <tr>
             <td><strong>${p.name}</strong><br/><small class="muted">${p.category}</small></td>
-            <td>${p.anatomyZone}</td>
+            <td>${ZONE_LABELS[p.anatomyZone] || p.anatomyZone}</td>
             <td class="price-cell">
               <div class="price-edit">
                 <span class="price-prefix">$</span>
                 <input type="number" min="0" step="0.5" class="price-input" data-id="${p.id}" value="${Number(p.pricePerKg)}" aria-label="Precio por kilo de ${p.name}" />
                 <button type="button" class="btn btn-primary btn-sm save-price-btn" data-id="${p.id}" title="Guardar precio">💾</button>
               </div>
-              <small class="muted price-hint" data-hint="${p.id}">${mxn(p.pricePerKg / 10)} por 100 g · ${mxn(p.pricePerKg * (p.avgPieceWeightKg || 0.25))} por ${p.pieceLabel || 'pieza'}</small>
+              <small class="muted price-hint" data-hint="${p.id}">${mxn(p.pricePerKg / 10)} por 100 g · ${mxn(piecePriceOf(p))} por ${p.pieceLabel || 'pieza'}${Number(p.pricePerPiece) > 0 ? ' (precio fijo)' : ''}</small>
             </td>
             <td><strong>${p.stockKg} kg</strong></td>
             <td>${p.minStockKg} kg</td>
@@ -487,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const p = adm.db.products.find((x) => x.id === input.dataset.id);
     const hint = document.querySelector(`[data-hint="${input.dataset.id}"]`);
     const v = Number(input.value) || 0;
-    if (p && hint) hint.textContent = `${mxn(v / 10)} por 100 g · ${mxn(v * (p.avgPieceWeightKg || 0.25))} por ${p.pieceLabel || 'pieza'}`;
+    if (p && hint) hint.textContent = `${mxn(v / 10)} por 100 g · ${mxn(Number(p.pricePerPiece) > 0 ? Number(p.pricePerPiece) : v * (p.avgPieceWeightKg || 0.25))} por ${p.pieceLabel || 'pieza'}`;
     input.classList.toggle('price-dirty', p && v !== Number(p.pricePerKg));
   });
 
@@ -544,6 +586,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('pfCost').value = p.costPerKg || 95;
       document.getElementById('pfPieceWeight').value = p.avgPieceWeightKg || 0.25;
       document.getElementById('pfPieceLabel').value = p.pieceLabel || 'pieza';
+      document.getElementById('pfSaleUnit').value = p.saleUnit || 'ambos';
+      document.getElementById('pfPricePiece').value = Number(p.pricePerPiece) || 0;
       document.getElementById('pfStock').value = p.stockKg;
       document.getElementById('pfMinStock').value = p.minStockKg;
       document.getElementById('pfImage').value = p.image || 'assets/img/cortes-cerdo.jpg';
@@ -567,13 +611,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const id = document.getElementById('pfId').value || null;
     const payload = {
       name: document.getElementById('pfName').value.trim(),
-      category: document.getElementById('pfCategory').value,
+      category: document.getElementById('pfCategory').value.trim() || 'Cerdo Fresco',
       anatomyZone: document.getElementById('pfZone').value,
       badge: document.getElementById('pfBadge').value.trim(),
       pricePerKg: Number(document.getElementById('pfPrice').value),
       costPerKg: Number(document.getElementById('pfCost').value),
       avgPieceWeightKg: Number(document.getElementById('pfPieceWeight').value),
       pieceLabel: document.getElementById('pfPieceLabel').value.trim(),
+      saleUnit: document.getElementById('pfSaleUnit').value,
+      pricePerPiece: Number(document.getElementById('pfPricePiece').value) || 0,
       stockKg: Number(document.getElementById('pfStock').value),
       minStockKg: Number(document.getElementById('pfMinStock').value),
       image: adm.uploadedImageBase64 || document.getElementById('pfImage').value.trim(),

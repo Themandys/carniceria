@@ -25,7 +25,8 @@
       "username": "admin",
       "passwordHash": "carmelita2026"
     },
-    "ordersResetVersion": 1
+    "ordersResetVersion": 1,
+    "catalogVersion": 2
   },
   "bankAccounts": [
     {
@@ -116,7 +117,9 @@
           "gramsPerKg": 15
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-costilla",
@@ -156,7 +159,9 @@
           "gramsPerKg": 16
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-chuleta",
@@ -192,7 +197,9 @@
           "gramsPerKg": 14
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-pierna",
@@ -229,7 +236,9 @@
           "gramsPerKg": 15
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-aguja",
@@ -265,7 +274,9 @@
           "gramsPerKg": 12
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-panceta",
@@ -301,7 +312,9 @@
           "gramsPerKg": 8
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-chamorro",
@@ -337,7 +350,9 @@
           "gramsPerKg": 5
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-cabeza",
@@ -373,7 +388,9 @@
           "gramsPerKg": 8
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-cecina",
@@ -413,7 +430,9 @@
           "gramsPerKg": 18
         }
       ],
-      "active": true
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
     },
     {
       "id": "prod-chorizo",
@@ -453,6 +472,154 @@
           "gramsPerKg": 10
         }
       ],
+      "active": true,
+      "saleUnit": "ambos",
+      "pricePerPiece": 0
+    },
+    {
+      "id": "prod-carnitas-maciza",
+      "name": "Carnitas de Maciza",
+      "category": "Carnitas",
+      "anatomyZone": "pierna",
+      "pricePerKg": 260,
+      "pricePerPiece": 0,
+      "saleUnit": "kg",
+      "avgPieceWeightKg": 0.25,
+      "pieceLabel": "porción (~250g)",
+      "stockKg": 8,
+      "minStockKg": 4,
+      "costPerKg": 170,
+      "image": "assets/img/especialidades-oaxaca.jpg",
+      "badge": "Carnitas",
+      "shortDesc": "Carne maciza de pierna cocida lentamente en su propia manteca, suave y jugosa.",
+      "howToAsk": "Pídela por kilo o medio kilo; dinos si la quieres picada para tacos.",
+      "cutOptions": [
+        "Entera",
+        "Picada para tacos",
+        "Deshebrada"
+      ],
+      "spicesUsed": [],
+      "active": true
+    },
+    {
+      "id": "prod-carnitas-surtida",
+      "name": "Carnitas Surtidas",
+      "category": "Carnitas",
+      "anatomyZone": "varias",
+      "pricePerKg": 240,
+      "pricePerPiece": 0,
+      "saleUnit": "kg",
+      "avgPieceWeightKg": 0.25,
+      "pieceLabel": "porción (~250g)",
+      "stockKg": 10,
+      "minStockKg": 5,
+      "costPerKg": 155,
+      "image": "assets/img/especialidades-oaxaca.jpg",
+      "badge": "Carnitas",
+      "shortDesc": "Mezcla de maciza, costilla, cuerito y buche: el surtido tradicional.",
+      "howToAsk": "Pídelas 'surtidas' y dinos si quieres más maciza o más cuerito.",
+      "cutOptions": [
+        "Surtido de la casa",
+        "Más maciza",
+        "Más cuerito"
+      ],
+      "spicesUsed": [],
+      "active": true
+    },
+    {
+      "id": "prod-carnitas-costilla",
+      "name": "Costilla de Carnitas",
+      "category": "Carnitas",
+      "anatomyZone": "costillar",
+      "pricePerKg": 250,
+      "pricePerPiece": 0,
+      "saleUnit": "kg",
+      "avgPieceWeightKg": 0.25,
+      "pieceLabel": "porción (~250g)",
+      "stockKg": 6,
+      "minStockKg": 3,
+      "costPerKg": 165,
+      "image": "assets/img/costillas-especias.jpg",
+      "badge": "Carnitas",
+      "shortDesc": "Costilla dorada en cazo, con hueso y mucho sabor.",
+      "howToAsk": "Pídela por kilo; ideal para acompañar con tortillas y salsa verde.",
+      "cutOptions": [
+        "En trozos",
+        "Entera"
+      ],
+      "spicesUsed": [],
+      "active": true
+    },
+    {
+      "id": "prod-carnitas-cuerito",
+      "name": "Cuerito de Carnitas",
+      "category": "Carnitas",
+      "anatomyZone": "panceta",
+      "pricePerKg": 200,
+      "pricePerPiece": 0,
+      "saleUnit": "kg",
+      "avgPieceWeightKg": 0.25,
+      "pieceLabel": "porción (~250g)",
+      "stockKg": 4,
+      "minStockKg": 2,
+      "costPerKg": 120,
+      "image": "assets/img/especialidades-oaxaca.jpg",
+      "badge": "Extra de carnitas",
+      "shortDesc": "Cuerito suave cocido en manteca, perfecto como extra para tus tacos.",
+      "howToAsk": "Agrégalo como extra a tus carnitas, por cuarto o medio kilo.",
+      "cutOptions": [
+        "Picado",
+        "En tiras"
+      ],
+      "spicesUsed": [],
+      "active": true
+    },
+    {
+      "id": "prod-carnitas-buche",
+      "name": "Buche de Carnitas",
+      "category": "Carnitas",
+      "anatomyZone": "varias",
+      "pricePerKg": 220,
+      "pricePerPiece": 0,
+      "saleUnit": "kg",
+      "avgPieceWeightKg": 0.25,
+      "pieceLabel": "porción (~250g)",
+      "stockKg": 3,
+      "minStockKg": 2,
+      "costPerKg": 130,
+      "image": "assets/img/especialidades-oaxaca.jpg",
+      "badge": "Extra de carnitas",
+      "shortDesc": "Buche bien cocido y suave, el extra favorito de los conocedores.",
+      "howToAsk": "Pídelo picado para tacos o mezclado con tu surtido.",
+      "cutOptions": [
+        "Picado",
+        "Entero"
+      ],
+      "spicesUsed": [],
+      "active": true
+    },
+    {
+      "id": "prod-carnitas-orden",
+      "name": "Orden de Carnitas (con tortillas y salsa)",
+      "category": "Carnitas",
+      "anatomyZone": "varias",
+      "pricePerKg": 240,
+      "pricePerPiece": 95,
+      "saleUnit": "pieza",
+      "avgPieceWeightKg": 0.25,
+      "pieceLabel": "orden",
+      "stockKg": 10,
+      "minStockKg": 3,
+      "costPerKg": 150,
+      "image": "assets/img/especialidades-oaxaca.jpg",
+      "badge": "Precio por orden",
+      "shortDesc": "Un cuarto de carnitas surtidas con tortillas, cebolla, cilantro y salsa.",
+      "howToAsk": "Pide cuántas órdenes quieres; el precio es por orden.",
+      "cutOptions": [
+        "Surtida",
+        "Solo maciza"
+      ],
+      "spicesUsed": [],
       "active": true
     }
   ],

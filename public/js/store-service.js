@@ -528,9 +528,13 @@ const StoreService = {
           settings: db.settings,
           bankAccounts: db.bankAccounts.filter((b) => b.active),
           branches: db.branches.filter((b) => b.active !== false),
-          products: db.products.filter((p) => p.active !== false),
-          recipes: db.recipes,
-          spices: db.spices
+          products: db.products.filter((p) => p.active !== false).map((p) => {
+            const kg = Number(p.stockKg || 0);
+            const stockStatus = kg <= 0.05 ? 'out' : kg < Number(p.minStockKg || 0) ? 'low' : 'ok';
+            const { stockKg, minStockKg, costPerKg, spicesUsed, ...rest } = p;
+            return { ...rest, stockStatus };
+          }),
+          recipes: db.recipes
         };
       }
     },

@@ -97,7 +97,7 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 | P-01 | Catálogo y Unidades | Seleccionar 500g de Chorizo, 1.5 kg de Costilla y 4 piezas de Chuleta | Cálculo exacto de peso en kg y subtotal en MXN; agregado correcto al carrito. |
 | P-02 | Anatomía del Puerquito | Clic en las 8 regiones del SVG interactivo | Resaltado visual de la zona, actualización de cortes derivados y botón rápido de compra funcional. |
 | P-03 | Checkout y Pagos | Crear pedido a domicilio con Depósito Bancario y con Mercado Pago | Generación de folio `#CC-XXXX`, descuento de stock, visualización de CLABE/cuenta y enlace prellenado a WhatsApp `+52 951 204 7116`. |
-| P-04 | Login y POS (`/admin`) | Iniciar sesión (`admin` / `carmelita2026`) y registrar venta en mostrador | Autenticación exitosa, registro de venta y disminución inmediata de stock en gráfica y tabla. |
+| P-04 | Login y POS (`/admin`) | Iniciar sesión con el usuario y la contraseña del administrador y registrar venta en mostrador | Autenticación exitosa, registro de venta y disminución inmediata de stock en gráfica y tabla. |
 | P-05 | Calculadora de Abasto | Cambiar multiplicador a "Fin de Semana (1.35x)" y pulsar "Surtir" | Identificación de *Pierna de Cerdo* y *Chile Guajillo* como prioritarios; registro automático de compra. |
 | P-06 | Mapa de Sucursales | Hacer clic en coordenadas nuevas dentro del mapa de `/admin` y guardar sucursal | Captura automática de latitud/longitud y aparición inmediata del marcador en el mapa público. |
 | P-08 | Seguridad del Panel | Llamar `GET /api/admin/state` sin token, con token inventado y con contraseña incorrecta | Respuesta `401` en los tres casos; el panel vuelve a la pantalla de login. |

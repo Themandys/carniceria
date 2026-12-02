@@ -110,6 +110,7 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 | P-15 | Precio por pieza distinto | Crear *Orden de Carnitas* con *Se vende por: Solo pieza* y precio $95; vender 3 órdenes en mostrador y pedir 2 en la tienda | El total usa el precio fijo por pieza ($285 en mostrador), no el peso × precio/kg. |
 | P-16 | Inventario privado | Consultar `/api/bootstrap` desde la tienda | No se envían kilos, mínimos, costos ni especias; cada pieza trae solo `stockStatus` (ok / low / out). La tienda muestra *Pocos kilos* o *Agotado hoy* y nada cuando hay suficiente. |
 | P-17 | Catálogo grande (100+ piezas) | Agregar 100 piezas por la API y abrir tienda y admin | La tienda muestra 12 piezas con botón *Ver más cortes*, filtros por categoría y parte del puerquito; el admin filtra con buscador y categoría (116 piezas sin errores). |
+| P-18 | Gramos libres de 5 en 5 | En una pieza elegir *Gramos*, escribir 103, 3 y 12345, y usar los botones −5 / +5 | 103 se ajusta a 105, 3 sube al mínimo de 10 g, 12345 g se acepta sin límite; los botones suman o restan 5 g. En mostrador (POS) aplica la misma regla. |
 | P-07 | Diseño Responsivo | Inspección en resoluciones móvil (`375px`), tableta (`768px`) y escritorio (`1440px`) | Menú adaptable, rejillas responsivas sin desbordamiento horizontal y drawer táctil funcional. |
 
 ---

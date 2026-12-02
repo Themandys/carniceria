@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const qty = Math.max(0, Number(document.getElementById('posQty')?.value || 0));
     if (!prod) return { prod: null, kg: 0, mode, qty, total: 0 };
     let kg = qty;
-    if (mode === 'gramos') kg = qty / 1000;
+    if (mode === 'gramos') kg = Math.max(10, Math.round(qty / 5) * 5) / 1000;
     else if (mode === 'piezas') kg = qty * (prod.avgPieceWeightKg || 0.25);
     kg = Number(kg.toFixed(3));
     const total = mode === 'piezas' && Number(prod.pricePerPiece) > 0
@@ -314,6 +314,19 @@ document.addEventListener('DOMContentLoaded', () => {
       box.textContent = `Peso equivalente: ${kg} kg · Total a cobrar: ${mxn(total)}`;
     }
   }
+
+  document.getElementById('posUnitMode')?.addEventListener('change', (e) => {
+    const qty = document.getElementById('posQty');
+    if (!qty) return;
+    const cfg = { gramos: ['10', '5', '250'], piezas: ['1', '1', '1'], kg: ['0.05', '0.05', '1'] }[e.target.value] || ['0.05', '0.05', '1'];
+    [qty.min, qty.step, qty.value] = cfg;
+  });
+  document.getElementById('posQty')?.addEventListener('change', (e) => {
+    if (document.getElementById('posUnitMode')?.value === 'gramos') {
+      e.target.value = Math.max(10, Math.round(Number(e.target.value || 0) / 5) * 5);
+      updatePosPreview();
+    }
+  });
 
   ['posProduct', 'posUnitMode', 'posQty'].forEach((id) => {
     document.getElementById(id)?.addEventListener('input', updatePosPreview);

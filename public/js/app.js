@@ -132,10 +132,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     return Number(weightKg || 0) * Number(p.pricePerKg || 0);
   }
 
+  // Gramos: mínimo 10 g, de 5 en 5, sin límite máximo
+  const MIN_GRAMS = 10;
+  const GRAM_STEP = 5;
+  function normalizeGrams(v) {
+    const n = Math.round(Number(v || 0) / GRAM_STEP) * GRAM_STEP;
+    return Math.max(MIN_GRAMS, n);
+  }
+
   // Convert grams / kilos / pieces into exact weightKg
   function computeWeightKg(prod, unitState) {
     const v = Math.max(0, Number(unitState.val || 0));
-    if (unitState.mode === 'gramos') return Number((v / 1000).toFixed(3));
+    if (unitState.mode === 'gramos') return Number((normalizeGrams(v) / 1000).toFixed(3));
     if (unitState.mode === 'piezas') return Number((v * (prod.avgPieceWeightKg || 0.25)).toFixed(3));
     return Number(v.toFixed(3));
   }
@@ -192,10 +200,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       let unitLabel = 'kg';
 
       if (u.mode === 'gramos') {
-        quickChips = [250, 500, 750, 1000]
+        quickChips = [50, 100, 250, 500, 1000]
           .map((g) => `<button type="button" class="qty-chip" data-pid="${p.id}" data-val="${g}">${g}g</button>`)
           .join('');
-        inputStep = '50';
+        inputStep = '5';
         unitLabel = 'gramos';
       } else if (u.mode === 'piezas') {
         quickChips = [1, 2, 4, 6]
@@ -243,9 +251,12 @@ document.addEventListener('DOMContentLoaded', async () => {
               </div>
 
               <div class="qty-Quick-row">${quickChips}</div>
+              ${u.mode === 'gramos' ? `<small class="qty-hint">Desde ${MIN_GRAMS} g, de 5 en 5 g, sin límite.</small>` : ''}
 
               <div class="qty-input-row">
-                <input type="number" min="0.1" step="${inputStep}" value="${u.val}" data-pid="${p.id}" class="prod-qty-input" />
+                ${u.mode === 'gramos' ? `<button type="button" class="qty-step" data-pid="${p.id}" data-delta="-5" aria-label="Quitar 5 gramos">−5</button>` : ''}
+                <input type="number" min="${u.mode === 'gramos' ? MIN_GRAMS : u.mode === 'piezas' ? 1 : 0.1}" step="${inputStep}" value="${u.val}" data-pid="${p.id}" class="prod-qty-input" inputmode="${u.mode === 'kg' ? 'decimal' : 'numeric'}" />
+                ${u.mode === 'gramos' ? `<button type="button" class="qty-step" data-pid="${p.id}" data-delta="5" aria-label="Agregar 5 gramos">+5</button>` : ''}
                 <span class="qty-unit-lbl">${unitLabel}</span>
               </div>
 
@@ -276,6 +287,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
+    const stepBtn = e.target.closest('.qty-step');
+    if (stepBtn) {
+      const u = state.cardUnitState[stepBtn.dataset.pid];
+      u.val = normalizeGrams(normalizeGrams(u.val) + Number(stepBtn.dataset.delta));
+      renderProducts();
+      return;
+    }
+
     const chip = e.target.closest('.qty-chip');
     if (chip) {
       const pid = chip.dataset.pid;
@@ -290,6 +309,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const prod = state.products.find((x) => x.id === pid);
       if (!prod || isOut(prod)) return;
       const u = state.cardUnitState[pid];
+      if (u.mode === 'gramos') u.val = normalizeGrams(u.val);
       const weightKg = computeWeightKg(prod, u);
       if (weightKg <= 0) return;
 
@@ -325,6 +345,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('productsGrid')?.addEventListener('change', (e) => {
+    if (e.target.classList.contains('prod-qty-input')) {
+      const u = state.cardUnitState[e.target.dataset.pid];
+      if (u && u.mode === 'gramos') {
+        u.val = normalizeGrams(e.target.value);
+        renderProducts();
+      }
+      return;
+    }
     if (e.target.classList.contains('cut-select')) {
       const pid = e.target.dataset.pid;
       state.cardUnitState[pid].cutOption = e.target.value;

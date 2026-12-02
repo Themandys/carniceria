@@ -355,30 +355,7 @@
         ]
       }
     ],
-    orders: [
-      {
-        id: 'CC-1001',
-        createdAt: '2026-12-01T09:15:00-06:00',
-        customerName: 'María Elena Juárez',
-        customerPhone: '9511884320',
-        deliveryType: 'domicilio',
-        branchId: 'branch-matriz',
-        address: 'Calle Macedonio Alcalá #412, Centro, Oaxaca',
-        reference: 'Portón verde frente a cafetería',
-        scheduledTime: 'Hoy 2:00 PM',
-        paymentMethod: 'deposito',
-        paymentAccountName: 'BBVA México',
-        paymentStatus: 'verificando',
-        status: 'en_preparacion',
-        items: [
-          { productId: 'prod-costilla', name: 'Costilla Cargada de Cerdo', unitMode: 'kg', quantityInput: 1.5, weightKg: 1.5, pricePerKg: 148, subtotal: 222, cutOption: 'En trozos para guisado (4 cm)' },
-          { productId: 'prod-chorizo', name: 'Chorizo Oaxaqueño Artesanal', unitMode: 'gramos', quantityInput: 500, weightKg: 0.5, pricePerKg: 168, subtotal: 84, cutOption: 'En bolitas tradicionales' }
-        ],
-        deliveryFee: 35,
-        total: 341,
-        notes: 'Por favor que el chorizo venga bien oreado.'
-      }
-    ],
+    orders: [],
     sales: [
       { id: 'VTA-501', date: '2026-11-30T10:30:00-06:00', channel: 'mostrador', productId: 'prod-costilla', productName: 'Costilla Cargada de Cerdo', weightKg: 6.5, total: 962, paymentMethod: 'Efectivo', note: 'Ventas matutinas' },
       { id: 'VTA-502', date: '2026-11-30T12:15:00-06:00', channel: 'mostrador', productId: 'prod-cecina', productName: 'Cecina Enchilada de Cerdo Carmelita', weightKg: 5.0, total: 925, paymentMethod: 'Transferencia', note: 'Domingo familiar' },
@@ -826,6 +803,30 @@ const StoreService = {
           ...payload,
           itemName
         });
+        saveLocalDB(db);
+        return { ok: true };
+      }
+    },
+
+    async deleteOrder(id) {
+      try {
+        return await apiFetch(`api/admin/orders/${id}`, { method: 'DELETE' });
+      } catch (err) {
+        if (!isOffline(err)) throw err;
+        const db = getLocalDB();
+        db.orders = (db.orders || []).filter((o) => o.id !== id);
+        saveLocalDB(db);
+        return { ok: true };
+      }
+    },
+
+    async deleteAllOrders() {
+      try {
+        return await apiFetch('api/admin/orders', { method: 'DELETE' });
+      } catch (err) {
+        if (!isOffline(err)) throw err;
+        const db = getLocalDB();
+        db.orders = [];
         saveLocalDB(db);
         return { ok: true };
       }

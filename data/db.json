@@ -24,7 +24,8 @@
     "adminAuth": {
       "username": "admin",
       "passwordHash": "carmelita2026"
-    }
+    },
+    "ordersResetVersion": 1
   },
   "bankAccounts": [
     {
@@ -102,9 +103,18 @@
         "En fajitas"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-ajo", "gramsPerKg": 12 },
-        { "spiceId": "sp-pimienta", "gramsPerKg": 5 },
-        { "spiceId": "sp-sal", "gramsPerKg": 15 }
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 12
+        },
+        {
+          "spiceId": "sp-pimienta",
+          "gramsPerKg": 5
+        },
+        {
+          "spiceId": "sp-sal",
+          "gramsPerKg": 15
+        }
       ],
       "active": true
     },
@@ -129,10 +139,22 @@
         "Costilla individual separada"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-guajillo", "gramsPerKg": 22 },
-        { "spiceId": "sp-ajo", "gramsPerKg": 14 },
-        { "spiceId": "sp-comino", "gramsPerKg": 4 },
-        { "spiceId": "sp-sal", "gramsPerKg": 16 }
+        {
+          "spiceId": "sp-guajillo",
+          "gramsPerKg": 22
+        },
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 14
+        },
+        {
+          "spiceId": "sp-comino",
+          "gramsPerKg": 4
+        },
+        {
+          "spiceId": "sp-sal",
+          "gramsPerKg": 16
+        }
       ],
       "active": true
     },
@@ -157,9 +179,18 @@
         "Chuleta mariposa"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-pimienta", "gramsPerKg": 6 },
-        { "spiceId": "sp-ajo", "gramsPerKg": 10 },
-        { "spiceId": "sp-sal", "gramsPerKg": 14 }
+        {
+          "spiceId": "sp-pimienta",
+          "gramsPerKg": 6
+        },
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 10
+        },
+        {
+          "spiceId": "sp-sal",
+          "gramsPerKg": 14
+        }
       ],
       "active": true
     },
@@ -185,9 +216,18 @@
         "Trozo entero para hornear/deshebrar"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-ajo", "gramsPerKg": 10 },
-        { "spiceId": "sp-laurel", "gramsPerKg": 3 },
-        { "spiceId": "sp-sal", "gramsPerKg": 15 }
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 10
+        },
+        {
+          "spiceId": "sp-laurel",
+          "gramsPerKg": 3
+        },
+        {
+          "spiceId": "sp-sal",
+          "gramsPerKg": 15
+        }
       ],
       "active": true
     },
@@ -212,9 +252,18 @@
         "Corte grueso para carbón"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-achiote", "gramsPerKg": 28 },
-        { "spiceId": "sp-guajillo", "gramsPerKg": 18 },
-        { "spiceId": "sp-ajo", "gramsPerKg": 12 }
+        {
+          "spiceId": "sp-achiote",
+          "gramsPerKg": 28
+        },
+        {
+          "spiceId": "sp-guajillo",
+          "gramsPerKg": 18
+        },
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 12
+        }
       ],
       "active": true
     },
@@ -239,9 +288,18 @@
         "Rebanadas gruesas tipo tocino"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-sal", "gramsPerKg": 22 },
-        { "spiceId": "sp-pimienta", "gramsPerKg": 5 },
-        { "spiceId": "sp-ajo", "gramsPerKg": 8 }
+        {
+          "spiceId": "sp-sal",
+          "gramsPerKg": 22
+        },
+        {
+          "spiceId": "sp-pimienta",
+          "gramsPerKg": 5
+        },
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 8
+        }
       ],
       "active": true
     },
@@ -266,9 +324,18 @@
         "Manitas limpias partidas a la mitad"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-guajillo", "gramsPerKg": 25 },
-        { "spiceId": "sp-laurel", "gramsPerKg": 5 },
-        { "spiceId": "sp-comino", "gramsPerKg": 5 }
+        {
+          "spiceId": "sp-guajillo",
+          "gramsPerKg": 25
+        },
+        {
+          "spiceId": "sp-laurel",
+          "gramsPerKg": 5
+        },
+        {
+          "spiceId": "sp-comino",
+          "gramsPerKg": 5
+        }
       ],
       "active": true
     },
@@ -293,9 +360,18 @@
         "Picada para taco al vapor"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-laurel", "gramsPerKg": 6 },
-        { "spiceId": "sp-ajo", "gramsPerKg": 16 },
-        { "spiceId": "sp-oregano", "gramsPerKg": 8 }
+        {
+          "spiceId": "sp-laurel",
+          "gramsPerKg": 6
+        },
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 16
+        },
+        {
+          "spiceId": "sp-oregano",
+          "gramsPerKg": 8
+        }
       ],
       "active": true
     },
@@ -320,10 +396,22 @@
         "Empacada especial para llevar"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-guajillo", "gramsPerKg": 45 },
-        { "spiceId": "sp-ajo", "gramsPerKg": 20 },
-        { "spiceId": "sp-comino", "gramsPerKg": 6 },
-        { "spiceId": "sp-sal", "gramsPerKg": 18 }
+        {
+          "spiceId": "sp-guajillo",
+          "gramsPerKg": 45
+        },
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 20
+        },
+        {
+          "spiceId": "sp-comino",
+          "gramsPerKg": 6
+        },
+        {
+          "spiceId": "sp-sal",
+          "gramsPerKg": 18
+        }
       ],
       "active": true
     },
@@ -348,10 +436,22 @@
         "Oreado para asador"
       ],
       "spicesUsed": [
-        { "spiceId": "sp-guajillo", "gramsPerKg": 50 },
-        { "spiceId": "sp-ajo", "gramsPerKg": 18 },
-        { "spiceId": "sp-comino", "gramsPerKg": 8 },
-        { "spiceId": "sp-oregano", "gramsPerKg": 10 }
+        {
+          "spiceId": "sp-guajillo",
+          "gramsPerKg": 50
+        },
+        {
+          "spiceId": "sp-ajo",
+          "gramsPerKg": 18
+        },
+        {
+          "spiceId": "sp-comino",
+          "gramsPerKg": 8
+        },
+        {
+          "spiceId": "sp-oregano",
+          "gramsPerKg": 10
+        }
       ],
       "active": true
     }
@@ -496,88 +596,7 @@
       ]
     }
   ],
-  "orders": [
-    {
-      "id": "CC-1001",
-      "createdAt": "2026-12-01T09:15:00-06:00",
-      "customerName": "María Elena Juárez",
-      "customerPhone": "9511884320",
-      "deliveryType": "domicilio",
-      "branchId": "branch-matriz",
-      "address": "Calle Macedonio Alcalá #412, Centro, Oaxaca",
-      "reference": "Portón verde frente a cafetería, tocar timbre 2",
-      "scheduledTime": "Hoy 2:00 PM",
-      "paymentMethod": "deposito",
-      "paymentAccountName": "BBVA México",
-      "paymentStatus": "verificando",
-      "status": "en_preparacion",
-      "items": [
-        {
-          "productId": "prod-costilla",
-          "name": "Costilla Cargada de Cerdo",
-          "unitMode": "kg",
-          "quantityInput": 1.5,
-          "weightKg": 1.5,
-          "pricePerKg": 148,
-          "subtotal": 222,
-          "cutOption": "En trozos para guisado (4 cm)"
-        },
-        {
-          "productId": "prod-chorizo",
-          "name": "Chorizo Oaxaqueño Artesanal",
-          "unitMode": "gramos",
-          "quantityInput": 500,
-          "weightKg": 0.5,
-          "pricePerKg": 168,
-          "subtotal": 84,
-          "cutOption": "En bolitas tradicionales"
-        }
-      ],
-      "deliveryFee": 35,
-      "total": 341,
-      "notes": "Por favor que el chorizo venga bien oreado."
-    },
-    {
-      "id": "CC-1002",
-      "createdAt": "2026-12-01T11:20:00-06:00",
-      "customerName": "Roberto Hernández",
-      "customerPhone": "9513109921",
-      "deliveryType": "apartado",
-      "branchId": "branch-suc1",
-      "address": "Recoge en Sucursal Reforma / Norte",
-      "reference": "Pasa saliendo del trabajo",
-      "scheduledTime": "Hoy 4:30 PM",
-      "paymentMethod": "mercadopago",
-      "paymentAccountName": "Mercado Pago Checkout",
-      "paymentStatus": "pagado",
-      "status": "apartado",
-      "items": [
-        {
-          "productId": "prod-cecina",
-          "name": "Cecina Enchilada de Cerdo Carmelita",
-          "unitMode": "kg",
-          "quantityInput": 2,
-          "weightKg": 2,
-          "pricePerKg": 185,
-          "subtotal": 370,
-          "cutOption": "Tiras listas para comal/carbón"
-        },
-        {
-          "productId": "prod-chuleta",
-          "name": "Chuleta Natural de Lomo",
-          "unitMode": "piezas",
-          "quantityInput": 6,
-          "weightKg": 1.08,
-          "pricePerKg": 144,
-          "subtotal": 155.52,
-          "cutOption": "Corte grueso para parrilla"
-        }
-      ],
-      "deliveryFee": 0,
-      "total": 525.52,
-      "notes": "Apartado pagado para parrillada familiar."
-    }
-  ],
+  "orders": [],
   "sales": [
     {
       "id": "VTA-501",

@@ -28,6 +28,24 @@ function resolveDbPath() {
 const DB_PATH = resolveDbPath();
 console.log('Base de datos:', DB_PATH);
 
+// Limpieza única (2 dic 2026): borrar los pedidos de prueba guardados en el servidor
+const ORDERS_RESET_VERSION = 1;
+(function cleanDemoOrdersOnce() {
+  try {
+    const db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
+    db.settings = db.settings || {};
+    if ((db.settings.ordersResetVersion || 0) < ORDERS_RESET_VERSION) {
+      const removed = (db.orders || []).length;
+      db.orders = [];
+      db.settings.ordersResetVersion = ORDERS_RESET_VERSION;
+      fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), 'utf8');
+      console.log(`Pedidos de prueba eliminados: ${removed}`);
+    }
+  } catch (err) {
+    console.warn('No se pudo limpiar pedidos:', err.message);
+  }
+})();
+
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 // Ruta limpia /admin (antes del estatico para evitar la redireccion a /admin/)
@@ -647,6 +665,36 @@ app.put('/api/admin/orders/:id', requireAdmin, (req, res) => {
   if (req.body?.paymentStatus) order.paymentStatus = req.body.paymentStatus;
   saveDB(db);
   res.json({ ok: true, order });
+});
+
+// Devuelve al inventario los kilos de un pedido que aún no se entregó ni se canceló
+function restoreOrderStock(db, order) {
+  if (order.status === 'cancelado' || order.status === 'entregado') return;
+  (order.items || []).forEach((it) => {
+    const prod = db.products.find((p) => p.id === it.productId);
+    if (prod) prod.stockKg = Number((prod.stockKg + Number(it.weightKg || 0)).toFixed(3));
+  });
+}
+
+// Eliminar un pedido
+app.delete('/api/admin/orders/:id', requireAdmin, (req, res) => {
+  const db = loadDB();
+  const idx = (db.orders || []).findIndex((o) => o.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Pedido no encontrado' });
+  restoreOrderStock(db, db.orders[idx]);
+  db.orders.splice(idx, 1);
+  saveDB(db);
+  res.json({ ok: true });
+});
+
+// Eliminar todos los pedidos
+app.delete('/api/admin/orders', requireAdmin, (req, res) => {
+  const db = loadDB();
+  const count = (db.orders || []).length;
+  (db.orders || []).forEach((o) => restoreOrderStock(db, o));
+  db.orders = [];
+  saveDB(db);
+  res.json({ ok: true, deleted: count });
 });
 
 // Bank Accounts CRUD

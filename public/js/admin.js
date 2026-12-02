@@ -753,6 +753,10 @@ document.addEventListener('DOMContentLoaded', () => {
             </select>
             ${fullCustWa ? `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-whatsapp-sm" style="text-align:center;">📲 Avisar Cliente</a>` : ''}
           </div>
+          <div class="order-actions">
+            ${o.status !== 'cancelado' ? `<button type="button" class="btn btn-ghost btn-sm cancel-order-btn" data-oid="${o.id}">❌ Cancelar pedido</button>` : '<span class="status-badge st-urgent">Cancelado</span>'}
+            <button type="button" class="btn btn-danger-soft btn-sm delete-order-btn" data-oid="${o.id}">🗑️ Eliminar</button>
+          </div>
         </div>
       `;
     }).join('');
@@ -765,6 +769,33 @@ document.addEventListener('DOMContentLoaded', () => {
       adm.orderFilter = b.dataset.ofilter;
       renderOrdersTab();
     });
+  });
+
+  document.getElementById('ordersAdminList')?.addEventListener('click', async (e) => {
+    const cancelBtn = e.target.closest('.cancel-order-btn');
+    if (cancelBtn) {
+      if (!confirm(`¿Cancelar el pedido ${cancelBtn.dataset.oid}? Los kilos regresan al inventario.`)) return;
+      await window.StoreService.updateOrder(cancelBtn.dataset.oid, { status: 'cancelado' });
+      toast('❌ Pedido cancelado y stock devuelto');
+      await refreshAdminData();
+      return;
+    }
+    const delBtn = e.target.closest('.delete-order-btn');
+    if (delBtn) {
+      if (!confirm(`¿Eliminar definitivamente el pedido ${delBtn.dataset.oid}? No se puede deshacer.`)) return;
+      await window.StoreService.deleteOrder(delBtn.dataset.oid);
+      toast('🗑️ Pedido eliminado');
+      await refreshAdminData();
+    }
+  });
+
+  document.getElementById('deleteAllOrdersBtn')?.addEventListener('click', async () => {
+    const n = (adm.db.orders || []).length;
+    if (!n) return toast('No hay pedidos para borrar');
+    if (!confirm(`¿Borrar los ${n} pedidos? No se puede deshacer.`)) return;
+    await window.StoreService.deleteAllOrders();
+    toast('🗑️ Todos los pedidos fueron eliminados');
+    await refreshAdminData();
   });
 
   document.getElementById('ordersAdminList')?.addEventListener('change', async (e) => {

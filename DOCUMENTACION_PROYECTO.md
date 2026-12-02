@@ -36,6 +36,28 @@ Los negocios familiares tradicionales, como **Carnicería Carmelita**, enfrentan
 
 ---
 
+## 2.3 Identidad Visual (Paleta y Tipografía)
+
+Rediseño inspirado en marcas que destacan por una tipografía propia, un color distintivo y sus propuestas de valor visibles sin desplazarse:
+
+- **Tipografía de títulos:** *Alfa Slab One* (estilo letrero de carnicería tradicional). **Texto:** *Plus Jakarta Sans*. Ambas fuentes se sirven desde el propio sitio (`public/fonts/`, licencia SIL OFL), sin Google Fonts.
+- **Banner de valor** en color de marca justo debajo del menú: corte al momento, compra por gramos/kilos/piezas, domicilio o apartado y formas de pago.
+- **Jerarquía de acciones:** botón principal sólido (*Hacer mi pedido*), secundario de cristal (*Conoce cada pieza*) y enlace de texto (*WhatsApp*).
+- **Sección "Nuestra historia"** con fotografías grandes de los productos y el origen de la carne.
+
+| Color | Hex | Uso |
+|-------|-----|-----|
+| Rojo Achiote (color de marca) | `#E8452C` | Botones principales, palabras destacadas en títulos, íconos, banner de valor |
+| Achiote Tostado | `#B8321D` | Degradados y estados presionados |
+| Achiote Claro | `#FF8A6B` | Etiquetas, enlaces y textos de acento sobre fondo oscuro |
+| Crema Masa | `#FFF3E6` | Títulos y texto principal |
+| Humo | `#CDBFB8` | Texto secundario |
+| Carbón | `#120D0C` | Fondo principal |
+| Carbón Cálido | `#1C1412` | Superficies y tarjetas |
+| Verde WhatsApp | `#25D366` | Solo botones de WhatsApp |
+
+---
+
 ## 3. Especificación del Uso de Inteligencia Artificial y Comprensión Técnica
 
 De acuerdo con los lineamientos de evaluación del proyecto:

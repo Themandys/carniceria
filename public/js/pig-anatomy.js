@@ -39,7 +39,7 @@
       cutsList: ['Caña de lomo limpio', 'Medallones de lomo', 'Chuleta natural con hueso', 'Chuleta ahumada', 'Sábana para rellenar'],
       bestFor: 'Lomo horneado navideño, medallones al sartén, chuletas a la plancha y milanesas suaves.',
       butcherTip: 'Para horno pídelo en "caña entera limpia" o "abierto en sábana"; para comida rápida pide chuletas naturales.',
-      badgeColor: '#f43f5e'
+      badgeColor: '#ff5c3d'
     },
     costillar: {
       id: 'costillar',
@@ -48,7 +48,7 @@
       cutsList: ['Costilla cargada en trozos', 'Tira entera para BBQ / carbón', 'Entrecot con hueso'],
       bestFor: 'Costillitas en salsa verde o chile morita, costillar BBQ al horno, carnitas y parrilla.',
       butcherTip: 'Para guisado pide trozos cortos de 3 a 4 cm; para parrilla pide la tira entera con membrana retirada.',
-      badgeColor: '#fb7185'
+      badgeColor: '#ff8a6b'
     },
     panceta: {
       id: 'panceta',
@@ -66,7 +66,7 @@
       cutsList: ['Milanesa / Bistec de pierna', 'Cecina Enchilada artesanal', 'Trozos limpios para guisado', 'Pierna entera para hornear'],
       bestFor: 'Milanesas empanizadas, cecina enchilada al comal, alambres, guisados familiares y horneados.',
       butcherTip: 'De las pulpas más limpias de la pierna elaboramos también nuestra famosa Cecina Enchilada Carmelita.',
-      badgeColor: '#e11d48'
+      badgeColor: '#e8452c'
     },
     chamorro: {
       id: 'chamorro',
@@ -85,11 +85,11 @@
       <svg class="pig-svg" viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa anatómico interactivo del puerquito">
         <defs>
           <filter id="crystalGlow" x="-15%" y="-15%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#e11d48" flood-opacity="0.32" />
+            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#e8452c" flood-opacity="0.32" />
           </filter>
           <linearGradient id="pigBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="rgba(255, 228, 232, 0.22)" />
-            <stop offset="100%" stop-color="rgba(244, 63, 94, 0.14)" />
+            <stop offset="100%" stop-color="rgba(255, 92, 61, 0.14)" />
           </linearGradient>
         </defs>
 
@@ -98,10 +98,10 @@
 
         <!-- Colita rizada del puerquito -->
         <path d="M 628 168 C 662 148, 675 182, 650 190 C 635 194, 646 164, 676 168"
-              fill="none" stroke="#fda4af" stroke-width="7" stroke-linecap="round" />
+              fill="none" stroke="#ffb39e" stroke-width="7" stroke-linecap="round" />
 
         <!-- Orejita trasera decorativa -->
-        <path d="M 152 126 C 132 92, 168 84, 186 116 Z" fill="rgba(251, 113, 133, 0.35)" stroke="#fda4af" stroke-width="2" />
+        <path d="M 152 126 C 132 92, 168 84, 186 116 Z" fill="rgba(255, 138, 107, 0.35)" stroke="#ffb39e" stroke-width="2" />
 
         <!-- ZONA 1: CABEZA Y TROMPA -->
         <g class="${cls('cabeza')}" data-zone="cabeza" tabindex="0">
@@ -119,8 +119,8 @@
           <circle cx="144" cy="186" r="5.5" fill="#fff1f2" />
           <circle cx="143" cy="186" r="2.6" fill="#1e1b24" />
           <!-- Orificios de trompita -->
-          <ellipse cx="85" cy="221" rx="3" ry="6" fill="#fda4af" />
-          <ellipse cx="94" cy="224" rx="2.5" ry="5" fill="#fda4af" />
+          <ellipse cx="85" cy="221" rx="3" ry="6" fill="#ffb39e" />
+          <ellipse cx="94" cy="224" rx="2.5" ry="5" fill="#ffb39e" />
           <text x="148" y="226" class="pig-label">Cabeza</text>
           <text x="148" y="241" class="pig-sublabel">Cachete</text>
         </g>

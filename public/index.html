@@ -7,9 +7,7 @@
   <meta name="description" content="Carnicería Carmelita: cortes frescos de cerdo y especialidades oaxaqueñas por gramos, kilos o piezas. Apartados en sucursal y servicio a domicilio." />
 
   <!-- Tipografías Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/fonts.css" />
 
   <!-- Leaflet Maps CSS -->
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
@@ -52,6 +50,7 @@
       <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">☰</button>
 
       <nav class="nav-links" id="navLinks">
+        <a href="#historia">Nosotros</a>
         <a href="#catalogo">Cortes y Precios</a>
         <a href="#anatomia">Anatomía del Puerquito</a>
         <a href="#recetas">Recetas y Cómo Pedir</a>
@@ -69,48 +68,42 @@
     </div>
   </header>
 
+  <!-- Banner de propuestas de valor -->
+  <div class="value-banner" role="region" aria-label="Por qué comprar en Carnicería Carmelita">
+    <div class="container value-banner-inner">
+      <div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21 14.5 9.5"/><path d="M14.5 9.5 19 5a2.1 2.1 0 0 1 3 3l-4.5 4.5z"/><path d="m8 16 2 2"/></svg><div><strong>Corte al momento</strong><small>Como se lo pides al carnicero</small></div></div>
+      <div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M4 7h16"/><path d="m4 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m20 7-3 7a3.5 3.5 0 0 0 6 0z"/></svg><div><strong>Gramos, kilos o piezas</strong><small>Pagas solo lo que necesitas</small></div></div>
+      <div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><strong>Domicilio o apartado</strong><small id="bannerDeliveryNote">Envío gratis desde $450</small></div></div>
+      <div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><div><strong>Pago fácil</strong><small>Mercado Pago, depósito o efectivo</small></div></div>
+    </div>
+  </div>
+
   <main id="inicio">
     <!-- HERO PRINCIPAL CRYSTAL -->
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="crystal-badge" id="heroBadge">✨ Calidad Artesanal Garantizada · Cortes Frescos del Día</div>
-          <h1 id="heroTitle">La excelencia en cortes frescos directo a tu mesa</h1>
+          <h1 id="heroTitle">Cortes frescos de Oaxaca, <span class="accent-word">directo a tu mesa</span></h1>
           <p class="hero-subtitle" id="heroSubtitle">
             Selecciona tus piezas exactas por <strong>gramos, kilos o piezas</strong>. Apartamos tu pedido para recoger sin filas o lo enviamos hasta tu domicilio.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#catalogo" class="btn btn-primary btn-lg">Hacer Pedido Ahora</a>
-            <a href="#anatomia" class="btn btn-crystal btn-lg">🐷 Explorar el Puerquito</a>
-            <a id="heroWhatsappBtn" href="https://wa.me/529512047116?text=Hola%20Carnicer%C3%ADa%20Carmelita%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
-              💬 WhatsApp Directo
+            <a href="#catalogo" class="btn btn-primary btn-lg">Hacer mi pedido</a>
+            <a href="#anatomia" class="btn btn-crystal btn-lg">Conoce cada pieza</a>
+            <a id="heroWhatsappBtn" href="https://wa.me/529512047116?text=Hola%20Carnicer%C3%ADa%20Carmelita%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn-text-link">
+              o pregúntanos por WhatsApp →
             </a>
           </div>
 
-          <div class="hero-highlights">
-            <div class="highlight-card glass-card">
-              <span class="hl-icon">⚖️</span>
-              <div>
-                <strong>Compra Exacta</strong>
-                <small>Gramos, kilos o piezas</small>
-              </div>
-            </div>
-            <div class="highlight-card glass-card">
-              <span class="hl-icon">🛵</span>
-              <div>
-                <strong>Domicilio o Apartado</strong>
-                <small id="heroDeliveryNote">Envío gratis desde $450</small>
-              </div>
-            </div>
-            <div class="highlight-card glass-card">
-              <span class="hl-icon">💳</span>
-              <div>
-                <strong>Pago Seguro</strong>
-                <small>Mercado Pago o Depósito</small>
-              </div>
-            </div>
+          <div class="hero-proof">
+            <span>Negocio familiar</span>
+            <span>Carne fresca todos los días</span>
+            <span>Adobos y cecina de la casa</span>
           </div>
+
+          <small id="heroDeliveryNote" class="hidden">Envío gratis desde $450</small>
         </div>
 
         <div class="hero-visual">
@@ -131,6 +124,29 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUESTRA HISTORIA -->
+    <section id="historia" class="section section-alt">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <span class="eyebrow">Nuestra historia</span>
+          <h2>Del mercado de Oaxaca <span class="accent-word">a tu cocina</span></h2>
+          <p>Carnicería Carmelita es un negocio familiar de Oaxaca de Juárez. Cada mañana recibimos carne de cerdo fresca de los Valles Centrales y la cortamos al momento, como la pides.</p>
+          <p>Preparamos en casa nuestros adobos, cecina enchilada y chorizo con chiles y especias de la región, con la misma receta de siempre.</p>
+          <ul class="story-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Carne fresca del día, nunca congelada.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Te decimos qué pieza pedir para cada receta.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Apartas en sucursal o te lo llevamos a casa.</span></li>
+          </ul>
+          <a href="#catalogo" class="btn btn-primary">Ver cortes y precios</a>
+        </div>
+        <div class="story-photos">
+          <figure class="story-photo"><img src="assets/img/cortes-cerdo.jpg" alt="Cortes frescos de cerdo" loading="lazy" /><figcaption>Cortes del día</figcaption></figure>
+          <figure class="story-photo"><img src="assets/img/costillas-especias.jpg" alt="Costillas con especias" loading="lazy" /><figcaption>Costilla adobada</figcaption></figure>
+          <figure class="story-photo"><img src="assets/img/especialidades-oaxaca.jpg" alt="Especialidades oaxaqueñas" loading="lazy" /><figcaption>Cecina y chorizo</figcaption></figure>
         </div>
       </div>
     </section>

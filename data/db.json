@@ -3,7 +3,7 @@
     "shopName": "Carnicería Carmelita",
     "slogan": "Tradición, frescura y cortes selectos todos los días",
     "heroBadge": "Calidad Artesanal Garantizada · Cortes Frescos del Día",
-    "heroTitle": "La excelencia en cortes frescos directo a tu mesa",
+    "heroTitle": "Cortes frescos de Oaxaca, directo a tu mesa",
     "heroSubtitle": "Selecciona tus piezas por gramos, kilos o unidad. Apartamos tu pedido en sucursal o lo llevamos hasta la puerta de tu hogar con frescura garantizada.",
     "whatsapp": "529512047116",
     "whatsappDisplay": "+52 951 204 7116",
@@ -13,7 +13,7 @@
     "enableHomeDelivery": true,
     "enablePickup": true,
     "enableCashOnDelivery": true,
-    "accentColor": "#d9383a",
+    "accentColor": "#e8452c",
     "mercadoPago": {
       "enabled": true,
       "sandboxMode": true,

@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
               {
                 label: 'Stock Actual (kg)',
                 data: prods.map((p) => p.stockKg),
-                backgroundColor: 'rgba(225, 29, 72, 0.75)',
+                backgroundColor: 'rgba(232, 69, 44, 0.75)',
                 borderRadius: 6
               },
               {
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
             labels: ['Mostrador POS', 'Entregas a Domicilio', 'Apartados en Sucursal'],
             datasets: [{
               data: [salesRev || 100, domCount || 50, apCount || 50],
-              backgroundColor: ['#e11d48', '#f59e0b', '#3b82f6'],
+              backgroundColor: ['#e8452c', '#f59e0b', '#3b82f6'],
               borderWidth: 0
             }]
           },
@@ -341,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <td>${p.itemType === 'spice' ? '🌿' : '🥩'} ${p.itemName}</td>
           <td>${p.supplier}</td>
           <td>+${p.quantity} ${p.unit || 'kg'}</td>
-          <td><strong style="color:#fda4af;">${mxn(p.totalCost)}</strong></td>
+          <td><strong style="color:#ffb39e;">${mxn(p.totalCost)}</strong></td>
         </tr>
       `).join('');
     }
@@ -576,7 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('restockSummaryCards').innerHTML = `
       <div class="kpi-box">
         <small>🥇 Pieza que MÁS Necesitas Comprar</small>
-        <strong style="color:#fda4af;font-size:1.18rem;">${sum.topMeatNeeded?.name || 'Todo al día'}</strong>
+        <strong style="color:#ffb39e;font-size:1.18rem;">${sum.topMeatNeeded?.name || 'Todo al día'}</strong>
         <small>Sugerido pedir: <strong>${sum.topMeatNeeded?.neededQty || 0} kg</strong></small>
       </div>
       <div class="kpi-box">
@@ -600,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="muted" style="margin-top:0.25rem;">
             Stock: ${m.currentStock} kg · Ventas recientes: ${m.recentDemandKg} kg · Meta ideal: ${m.targetStockKg} kg
           </div>
-          ${m.neededQty > 0 ? `<div style="color:#fda4af;font-size:0.84rem;margin-top:0.2rem;">👉 Comprar <strong>${m.neededQty} kg</strong> (Est. ${mxn(m.estimatedCost)})</div>` : `<div style="color:#6ee7b7;font-size:0.82rem;">Stock cubierto</div>`}
+          ${m.neededQty > 0 ? `<div style="color:#ffb39e;font-size:0.84rem;margin-top:0.2rem;">👉 Comprar <strong>${m.neededQty} kg</strong> (Est. ${mxn(m.estimatedCost)})</div>` : `<div style="color:#6ee7b7;font-size:0.82rem;">Stock cubierto</div>`}
         </div>
         ${m.neededQty > 0 ? `<button class="btn btn-primary btn-sm quick-restock-btn" data-type="meat" data-id="${m.id}" data-qty="${m.neededQty}" data-cost="${m.estimatedCost}">⚡ Surtir</button>` : ''}
       </div>
@@ -873,7 +873,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const circle = L.circleMarker([b.lat, b.lng], {
         radius: 9,
         color: '#fff',
-        fillColor: b.type === 'matriz' ? '#e11d48' : '#3b82f6',
+        fillColor: b.type === 'matriz' ? '#e8452c' : '#3b82f6',
         fillOpacity: 0.9,
         weight: 2
       }).addTo(adm.map).bindPopup(`<strong>${b.name}</strong> (${b.type})`);

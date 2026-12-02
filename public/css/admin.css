@@ -3,8 +3,8 @@
   --adm-panel: rgba(25, 19, 30, 0.85);
   --adm-card: rgba(255, 255, 255, 0.055);
   --adm-border: rgba(255, 255, 255, 0.13);
-  --adm-accent: #e11d48;
-  --adm-accent-hover: #f43f5e;
+  --adm-accent: #e8452c;
+  --adm-accent-hover: #ff5c3d;
   --adm-text: #f8fafc;
   --adm-muted: #94a3b8;
   --adm-green: #10b981;
@@ -66,13 +66,14 @@ body {
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #e11d48, #881337);
+  background: linear-gradient(135deg, #e8452c, #881337);
   font-size: 1.75rem;
   margin-bottom: 0.7rem;
 }
 
 .login-brand h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Alfa Slab One', Georgia, serif;
+  font-weight: 400;
   font-size: 1.65rem;
 }
 
@@ -97,7 +98,7 @@ body {
   text-align: center;
   margin-top: 1.1rem;
   font-size: 0.85rem;
-  color: #fda4af;
+  color: #ffb39e;
   text-decoration: none;
 }
 
@@ -188,8 +189,8 @@ body {
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(225, 29, 72, 0.32), rgba(225, 29, 72, 0.1));
-  border-color: rgba(251, 113, 133, 0.4);
+  background: linear-gradient(135deg, rgba(232, 69, 44, 0.32), rgba(232, 69, 44, 0.1));
+  border-color: rgba(255, 138, 107, 0.4);
   color: #fff;
 }
 
@@ -356,7 +357,7 @@ body {
 }
 
 .field input:focus, .field select:focus, .field textarea:focus {
-  border-color: #fb7185;
+  border-color: #ff8a6b;
 }
 
 .checkbox-row {
@@ -398,12 +399,12 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #e11d48, #be123c);
+  background: linear-gradient(135deg, #e8452c, #b8321d);
   color: #fff;
 }
 
 .btn-primary:hover {
-  background: #f43f5e;
+  background: #ff5c3d;
 }
 
 .btn-ghost {
@@ -438,10 +439,10 @@ body {
 .pos-preview-total {
   padding: 0.75rem;
   border-radius: 10px;
-  background: rgba(225, 29, 72, 0.15);
-  border: 1px solid rgba(251, 113, 133, 0.35);
+  background: rgba(232, 69, 44, 0.15);
+  border: 1px solid rgba(255, 138, 107, 0.35);
   font-weight: 800;
-  color: #fda4af;
+  color: #ffb39e;
   text-align: center;
 }
 
@@ -615,7 +616,7 @@ body {
 
 .toast {
   background: #18111d;
-  border: 1px solid #fb7185;
+  border: 1px solid #ff8a6b;
   color: #fff;
   padding: 0.75rem 1.1rem;
   border-radius: 11px;

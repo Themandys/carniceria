@@ -82,11 +82,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     setTxt('footerShopName', s.shopName);
     setTxt('navSlogan', s.slogan);
     setTxt('heroBadge', '✨ ' + (s.heroBadge || 'Calidad Artesanal Garantizada'));
-    setTxt('heroTitle', s.heroTitle);
+    // Título con la parte final resaltada en el color de la marca
+    const heroEl = document.getElementById('heroTitle');
+    if (heroEl && s.heroTitle) {
+      const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const t = s.heroTitle.trim();
+      const cut = t.includes(',') ? t.lastIndexOf(',') + 1 : t.split(' ').slice(0, -3).join(' ').length;
+      heroEl.innerHTML = cut > 0
+        ? `${esc(t.slice(0, cut))} <span class="accent-word">${esc(t.slice(cut).trim())}</span>`
+        : esc(t);
+    }
     setTxt('topSchedule', `🕒 ${s.schedule || 'Lun - Dom 6:30 AM - 6:00 PM'} · Cortes recién salidos`);
     setTxt('footerSchedule', `🕒 ${s.schedule || 'Lun - Dom 6:30 AM - 6:00 PM'}`);
     setTxt('topWhatsappText', waDisp);
     setTxt('heroDeliveryNote', `Envío gratis desde $${s.freeDeliveryMin || 450}`);
+    setTxt('bannerDeliveryNote', `Envío gratis desde $${s.freeDeliveryMin || 450}`);
 
     const heroSub = document.getElementById('heroSubtitle');
     if (heroSub && s.heroSubtitle) heroSub.textContent = s.heroSubtitle;
@@ -605,7 +615,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <h3>${b.name}</h3>
         <p style="font-size:0.86rem;color:var(--text-muted);margin:0.3rem 0;">${b.address}</p>
         <p style="font-size:0.82rem;">🕒 ${b.schedule} · 📱 ${b.phone}</p>
-        ${b.notes ? `<small style="display:block;color:#fda4af;margin-top:0.35rem;">${b.notes}</small>` : ''}
+        ${b.notes ? `<small style="display:block;color:#ffb39e;margin-top:0.35rem;">${b.notes}</small>` : ''}
         <div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
           <a href="https://www.google.com/maps?q=${b.lat},${b.lng}" target="_blank" rel="noopener" class="btn btn-crystal btn-sm">🗺️ Cómo llegar</a>
         </div>
@@ -621,7 +631,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }).addTo(state.map);
 
     branches.forEach((b) => {
-      const iconHtml = `<div style="background:${b.type === 'matriz' ? '#e11d48' : '#2563eb'};color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.45);">${b.type === 'matriz' ? '🥩' : '📍'}</div>`;
+      const iconHtml = `<div style="background:${b.type === 'matriz' ? '#e8452c' : '#2563eb'};color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.45);">${b.type === 'matriz' ? '🥩' : '📍'}</div>`;
       const customIcon = L.divIcon({ html: iconHtml, className: '', iconSize: [34, 34], iconAnchor: [17, 17] });
 
       const marker = L.marker([b.lat, b.lng], { icon: customIcon })
@@ -631,8 +641,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (b.type === 'matriz' && b.deliveryRadiusKm) {
         L.circle([b.lat, b.lng], {
           radius: Number(b.deliveryRadiusKm) * 1000,
-          color: '#e11d48',
-          fillColor: '#f43f5e',
+          color: '#e8452c',
+          fillColor: '#ff5c3d',
           fillOpacity: 0.08,
           weight: 1.5
         }).addTo(state.map);
@@ -758,7 +768,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div>
             <div class="cart-item-title">${it.name}</div>
             <div class="cart-item-sub">${unitDesc} · 🔪 ${it.cutOption}</div>
-            <strong style="color:#fda4af;font-size:0.88rem;">${formatMXN(line)}</strong>
+            <strong style="color:#ffb39e;font-size:0.88rem;">${formatMXN(line)}</strong>
           </div>
           <button type="button" class="btn-remove-item" data-cid="${it.cartItemId}" title="Quitar">✕</button>
         </div>

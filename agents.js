@@ -91,6 +91,14 @@ function mountAgentRoutes(app, { loadDB, publicProduct }) {
     ].join('\n');
   }
 
+  // ---- Alias en inglés para páginas legales y de contacto (los agentes las buscan así) ----
+  const path = require('path');
+  const pageFile = (name) => path.join(__dirname, 'public', `${name}.html`);
+  app.get(['/about', '/about-us'], (req, res) => res.sendFile(pageFile('nosotros')));
+  app.get('/contact', (req, res) => res.sendFile(pageFile('contacto')));
+  app.get(['/terms', '/legal', '/privacy'], (req, res) => res.sendFile(pageFile('terminos')));
+  app.get('/favicon.ico', (req, res) => res.type('image/svg+xml').sendFile(path.join(__dirname, 'public', 'favicon.svg')));
+
   // ---- robots.txt, sitemap.xml, llms.txt ----
   app.get('/robots.txt', (req, res) => {
     res.type('text/plain').send([

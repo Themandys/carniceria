@@ -218,7 +218,9 @@ app.use(express.json({ limit: '10mb' }));
 app.get(['/admin', '/admin/'], (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
-app.use(express.static(path.join(__dirname, 'public')));
+// Recursos para agentes de IA (robots, sitemap, llms.txt, Markdown, MCP)
+require('./agents').mountAgentRoutes(app, { loadDB, publicProduct });
+app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 
 // In-memory cache + disk persistence (safe for both local/VPS and serverless)
 let memoryDB = null;

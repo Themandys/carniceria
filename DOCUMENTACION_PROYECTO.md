@@ -111,6 +111,7 @@ De acuerdo con los lineamientos de evaluación del proyecto:
 | P-16 | Inventario privado | Consultar `/api/bootstrap` desde la tienda | No se envían kilos, mínimos, costos ni especias; cada pieza trae solo `stockStatus` (ok / low / out). La tienda muestra *Pocos kilos* o *Agotado hoy* y nada cuando hay suficiente. |
 | P-17 | Catálogo grande (100+ piezas) | Agregar 100 piezas por la API y abrir tienda y admin | La tienda muestra 12 piezas con botón *Ver más cortes*, filtros por categoría y parte del puerquito; el admin filtra con buscador y categoría (116 piezas sin errores). |
 | P-18 | Gramos libres de 5 en 5 | En una pieza elegir *Gramos*, escribir 103, 3 y 12345, y usar los botones −5 / +5 | 103 se ajusta a 105, 3 sube al mínimo de 10 g, 12345 g se acepta sin límite; los botones suman o restan 5 g. En mostrador (POS) aplica la misma regla. |
+| P-19 | Sitio listo para agentes de IA | Consultar `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/` con `Accept: text/markdown`, `/.well-known/mcp/server-card.json`, `POST /mcp` (initialize, tools/list, tools/call) y las páginas Nosotros, Contacto y Términos | Todo responde 200 (202 para notificaciones MCP); el inicio envía encabezado `Link`, canonical y JSON-LD (LocalBusiness, WebSite, WebPage); en el navegador se registran 3 herramientas WebMCP. |
 | P-07 | Diseño Responsivo | Inspección en resoluciones móvil (`375px`), tableta (`768px`) y escritorio (`1440px`) | Menú adaptable, rejillas responsivas sin desbordamiento horizontal y drawer táctil funcional. |
 
 ---

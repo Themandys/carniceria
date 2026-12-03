@@ -4,6 +4,126 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Carnicería Carmelita | Cortes Frescos, Pedidos y Entrega a Domicilio</title>
+  <link rel="canonical" href="https://carniceriacarmelita.quionda.xyz/" />
+  <link rel="alternate" type="text/markdown" href="/index.md" />
+  <link rel="help" type="text/plain" href="/llms.txt" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LocalBusiness",
+        "Store"
+      ],
+      "@id": "https://carniceriacarmelita.quionda.xyz/#negocio",
+      "name": "Carnicería Carmelita",
+      "slogan": "Tradición, frescura y cortes selectos todos los días",
+      "description": "Carnicería familiar en Oaxaca de Juárez: cortes frescos de cerdo, carnitas y especialidades oaxaqueñas por gramos, kilos o piezas, con entrega a domicilio o apartado en sucursal.",
+      "url": "https://carniceriacarmelita.quionda.xyz/",
+      "logo": "https://carniceriacarmelita.quionda.xyz/assets/img/hero-butcher.jpg",
+      "image": [
+        "https://carniceriacarmelita.quionda.xyz/assets/img/hero-butcher.jpg",
+        "https://carniceriacarmelita.quionda.xyz/assets/img/cortes-cerdo.jpg"
+      ],
+      "telephone": "+52 951 204 7116",
+      "priceRange": "$$",
+      "currenciesAccepted": "MXN",
+      "paymentAccepted": "Efectivo, Transferencia bancaria, Mercado Pago",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Centro / Mercado Tradicional",
+        "addressLocality": "Oaxaca de Juárez",
+        "addressRegion": "Oaxaca",
+        "addressCountry": "MX"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 17.0581,
+        "longitude": -96.7266
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Oaxaca de Juárez"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "06:30",
+          "closes": "18:00"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+52 951 204 7116",
+          "url": "https://wa.me/529512047116",
+          "availableLanguage": [
+            "es"
+          ]
+        }
+      ],
+      "department": [
+        {
+          "@type": "LocalBusiness",
+          "name": "Sucursal Reforma / Norte",
+          "telephone": "+52 951 204 7116",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Col. Reforma",
+            "addressLocality": "Oaxaca de Juárez",
+            "addressRegion": "Oaxaca",
+            "addressCountry": "MX"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 17.0772,
+            "longitude": -96.7128
+          }
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Cortes y especialidades",
+        "url": "https://carniceriacarmelita.quionda.xyz/#catalogo"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://carniceriacarmelita.quionda.xyz/#sitio",
+      "url": "https://carniceriacarmelita.quionda.xyz/",
+      "name": "Carnicería Carmelita",
+      "inLanguage": "es-MX",
+      "publisher": {
+        "@id": "https://carniceriacarmelita.quionda.xyz/#negocio"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://carniceriacarmelita.quionda.xyz/#inicio",
+      "url": "https://carniceriacarmelita.quionda.xyz/",
+      "name": "Carnicería Carmelita | Cortes Frescos, Pedidos y Entrega a Domicilio",
+      "isPartOf": {
+        "@id": "https://carniceriacarmelita.quionda.xyz/#sitio"
+      },
+      "about": {
+        "@id": "https://carniceriacarmelita.quionda.xyz/#negocio"
+      },
+      "inLanguage": "es-MX"
+    }
+  ]
+}
+  </script>
   <meta name="description" content="Carnicería Carmelita: cortes frescos de cerdo y especialidades oaxaqueñas por gramos, kilos o piezas. Apartados en sucursal y servicio a domicilio." />
 
   <!-- Tipografías Google Fonts -->
@@ -229,7 +349,7 @@
             <h2>🧮 Calculadora de Carne</h2>
             <p>Calcula cuántos kilos de carne y qué piezas necesitas según tus invitados y el platillo que vas a preparar.</p>
 
-            <form id="portionCalcForm" class="calc-form">
+            <form id="portionCalcForm" class="calc-form" toolname="calcular_carne" tooldescription="Calcula cuántos kilos de carne y qué piezas comprar según el número de invitados y el platillo.">
               <div class="form-row-2">
                 <div class="field">
                   <label for="calcAdults">Adultos</label>
@@ -328,7 +448,9 @@
         <ul class="footer-links">
           <li><a id="footerWhatsapp" href="https://wa.me/529512047116" target="_blank" rel="noopener">📱 WhatsApp: +52 951 204 7116</a></li>
           <li id="footerSchedule">🕒 Lun - Dom: 6:30 AM - 6:00 PM</li>
-          <li><a href="admin.html">🔐 Acceso Administrador (/admin)</a></li>
+          <li><a href="tel:+529512047116">📞 Llamar: +52 951 204 7116</a></li>
+          <li><a href="/nosotros">Nosotros</a> · <a href="/contacto">Contacto</a> · <a href="/terminos">Términos</a></li>
+          <li><a href="/admin">🔐 Acceso Administrador (/admin)</a></li>
         </ul>
       </div>
     </div>
@@ -494,5 +616,6 @@
   <script src="js/store-service.js?v=20261202e"></script>
   <script src="js/pig-anatomy.js?v=20261202e"></script>
   <script src="js/app.js?v=20261202e"></script>
+  <script src="js/webmcp.js?v=20261203"></script>
 </body>
 </html>

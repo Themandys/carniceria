@@ -1,8 +1,7 @@
 // Herramientas para agentes de IA dentro del navegador (WebMCP).
 // Solo se registran si el navegador ofrece navigator.modelContext; si no, no hace nada.
+// Se carga en <head> para registrar las herramientas lo antes posible.
 (function () {
-  const mc = navigator.modelContext;
-  if (!mc || typeof mc.registerTool !== 'function') return;
 
   const WHATSAPP = '529512047116';
   const text = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] });
@@ -73,11 +72,35 @@
     }
   ];
 
-  tools.forEach((tool) => {
+  let done = false;
+  function register() {
+    if (done) return true;
+    const mc = navigator.modelContext;
+    if (!mc) return false;
     try {
-      mc.registerTool(tool);
+      if (typeof mc.registerTool === 'function') {
+        tools.forEach((tool) => {
+          try { mc.registerTool(tool); } catch (err) { console.warn('WebMCP:', tool.name, err); }
+        });
+      } else if (typeof mc.provideContext === 'function') {
+        mc.provideContext({ tools });
+      } else {
+        return false;
+      }
+      done = true;
+      window.__carmelitaWebMCP = tools.map((t) => t.name);
+      return true;
     } catch (err) {
-      console.warn('WebMCP: no se pudo registrar', tool.name, err);
+      console.warn('WebMCP: registro fallido', err);
+      return false;
     }
-  });
+  }
+
+  // Al cargar el script; si el navegador agrega navigator.modelContext un poco después, se reintenta.
+  if (!register()) {
+    document.addEventListener('DOMContentLoaded', register, { once: true });
+    window.addEventListener('load', register, { once: true });
+    let tries = 0;
+    const timer = setInterval(() => { if (register() || ++tries > 20) clearInterval(timer); }, 250);
+  }
 })();

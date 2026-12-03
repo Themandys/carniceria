@@ -712,6 +712,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (typeof L === 'undefined') return;
     const first = branches[0];
+
+    // El mapa (y sus mosaicos de internet) se carga solo cuando la sección está cerca de la pantalla
+    const drawMap = () => {
+    if (state.map) return;
     state.map = L.map('publicMap').setView([first.lat, first.lng], 13);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -738,12 +742,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       state.mapMarkers[b.id] = { marker, branch: b };
     });
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { io.disconnect(); drawMap(); }
+      }, { rootMargin: '300px' });
+      io.observe(mapEl);
+    } else {
+      drawMap();
+    }
 
     listEl.addEventListener('click', (e) => {
       const card = e.target.closest('.branch-card');
       if (!card) return;
       listEl.querySelectorAll('.branch-card').forEach((c) => c.classList.remove('active'));
       card.classList.add('active');
+      if (!state.map) drawMap();
       const entry = state.mapMarkers[card.dataset.bid];
       if (entry && state.map) {
         state.map.flyTo([entry.branch.lat, entry.branch.lng], 15, { duration: 0.8 });

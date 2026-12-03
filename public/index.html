@@ -7,6 +7,7 @@
   <link rel="canonical" href="https://carniceriacarmelita.quionda.xyz/" />
   <link rel="alternate" type="text/markdown" href="/index.md" />
   <link rel="help" type="text/plain" href="/llms.txt" />
+  <script src="js/webmcp.js?v=20261203b"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -127,13 +128,13 @@
   <meta name="description" content="Carnicería Carmelita: cortes frescos de cerdo y especialidades oaxaqueñas por gramos, kilos o piezas. Apartados en sucursal y servicio a domicilio." />
 
   <!-- Tipografías Google Fonts -->
-  <link rel="stylesheet" href="css/fonts.css?v=20261202e" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261203" />
 
   <!-- Leaflet Maps CSS -->
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 
   <!-- Estilos Crystal Glassmorphism -->
-  <link rel="stylesheet" href="css/styles.css?v=20261202e" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203" />
 </head>
 <body>
   <!-- Orbes ambientales para efecto Crystal Glassmorphism -->
@@ -353,17 +354,17 @@
               <div class="form-row-2">
                 <div class="field">
                   <label for="calcAdults">Adultos</label>
-                  <input type="number" id="calcAdults" min="1" max="300" value="6" class="glass-input" />
+                  <input type="number" id="calcAdults" name="adultos" toolparamdescription="Número de adultos" min="1" max="300" value="6" class="glass-input" />
                 </div>
                 <div class="field">
                   <label for="calcKids">Niños</label>
-                  <input type="number" id="calcKids" min="0" max="200" value="2" class="glass-input" />
+                  <input type="number" id="calcKids" name="ninos" toolparamdescription="Número de niños" min="0" max="200" value="2" class="glass-input" />
                 </div>
               </div>
 
               <div class="field">
                 <label for="calcMealType">¿Qué van a cocinar?</label>
-                <select id="calcMealType" class="glass-input">
+                <select id="calcMealType" name="platillo" toolparamdescription="Tipo de platillo o evento" class="glass-input">
                   <option value="parrillada">🔥 Parrillada / Asado Familiar (Costilla, Chuleta, Chorizo)</option>
                   <option value="pastor">🌮 Taquiza al Pastor / Adobada (Aguja y Cecina Enchilada)</option>
                   <option value="carnitas">🥘 Carnitas Tradicionales Surtidas (Costilla, Panceta, Pierna, Chamorro)</option>
@@ -613,9 +614,8 @@
 
   <!-- Scripts -->
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/store-service.js?v=20261202e"></script>
-  <script src="js/pig-anatomy.js?v=20261202e"></script>
-  <script src="js/app.js?v=20261202e"></script>
-  <script src="js/webmcp.js?v=20261203"></script>
+  <script src="js/store-service.js?v=20261203"></script>
+  <script src="js/pig-anatomy.js?v=20261203"></script>
+  <script src="js/app.js?v=20261203"></script>
 </body>
 </html>
